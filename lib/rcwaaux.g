@@ -26,7 +26,7 @@ BindGlobal( "RCWATestExamples",
 
     path := GAPInfo.PackagesInfo.("rcwa")[1].InstallationPath;
     RunExamples(ExtractExamples(Concatenation(path,"/doc"),
-                                "main.xml",[],"Chapter"),
+                                "_main.xml",[],"Chapter"),
                 rec( width := 75, compareFunction := "uptowhitespace" ) );
   end );
 
