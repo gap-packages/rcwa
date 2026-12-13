@@ -34,6 +34,10 @@ jobs:
       - uses: gap-actions/setup-gap@v3
         with:
           gap-version: ${{ matrix.gap-version }}
+      # GRAPE 4.8.5, bundled with GAP 4.12.0, has a configure script whose
+      # compiler test GCC >= 14 rejects
+      - if: matrix.gap-version == 'minimal'
+        run: echo "CFLAGS=$CFLAGS -fpermissive" >> "$GITHUB_ENV"
       - uses: gap-actions/install-pkg@v1
         with:
           packages: "gap-packages/resclasses"
