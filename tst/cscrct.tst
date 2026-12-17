@@ -35,6 +35,8 @@ gap> last2^-2;
 ClassShift( 1(2) )^12
 gap> LaTeXString(last);
 "{\\nu_{1(2)}}^{12}"
+gap> SparseRep(ClassShift(1,2))^2;   
+ClassShift( 1(2) )^2
 gap> l := [ ClassShift(0,1), ClassReflection(0,1), ClassRotation(0,1,-1),
 >           ClassTransposition(0,2,1,2) ];;
 gap> for g in l do SetName(g,"a"); od; l;
