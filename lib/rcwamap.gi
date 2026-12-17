@@ -1852,13 +1852,25 @@ InstallMethod( ViewString, "for class shifts (RCWA)", true,
     else TryNextMethod(); fi;
   end );
 
-InstallMethod( ViewString, "for powers of class shifts of Z (RCWA)", true,
-               [ IsRcwaMappingOfZ and IsPowerOfClassShift ], SUM_FLAGS,
+InstallMethod( ViewString, "for powers of class shifts of Z, standard (RCWA)",
+               true, [ IsRcwaMappingOfZ and IsPowerOfClassShift
+                   and IsRcwaMappingStandardRep ], SUM_FLAGS,
 
   function ( cs )
     if IsClassShift(cs) then TryNextMethod(); fi;
     return Concatenation(ViewString(ClassShift(Support(cs))),"^",
                          String(First(List(Coefficients(cs),c->c[2]),
+                                      b->b<>0)/Modulus(cs)));
+  end );
+
+InstallMethod( ViewString, "for powers of class shifts of Z, sparse (RCWA)",
+               true, [ IsRcwaMappingOfZ and IsPowerOfClassShift
+                   and IsRcwaMappingSparseRep ], SUM_FLAGS,
+
+  function ( cs )
+    if IsClassShift(cs) then TryNextMethod(); fi;
+    return Concatenation(ViewString(ClassShift(Support(cs))),"^",
+                         String(First(List(Coefficients(cs),c->c[4]),
                                       b->b<>0)/Modulus(cs)));
   end );
 
