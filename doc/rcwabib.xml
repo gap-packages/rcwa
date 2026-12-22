@@ -19,6 +19,7 @@
   <volume>38</volume>
   <pages>73-78</pages>
   <mrnumber>1738650 (2000m:11024)</mrnumber>
+  <doi>10.1080/00150517.2000.12428829</doi>
 </article></entry>
 
 <entry id="BhattacharjeeMacphersonMoellerNeumann98"><book>
@@ -35,6 +36,7 @@
   <series>Lecture Notes in Mathematics</series>
   <isbn>3-540-64965-4</isbn>
   <mrnumber>1632579 (99e:20003)</mrnumber>
+  <doi>10.1007/BFb0092550</doi>
 </book></entry>
 
 <entry id="DixonMortimer96"><book>
@@ -85,6 +87,7 @@
   <volume>62</volume>
   <pages>353</pages>
   <mrnumber>0068566 (16,904e)</mrnumber>
+  <doi>10.2307/2307043</doi>
 </article></entry>
 
 <entry id="GAPDoc"><manual>
@@ -112,6 +115,7 @@
   <number>5</number>
   <pages>1293-1301</pages>
   <mrnumber>1879950 (2002k:11031)</mrnumber>
+  <doi>10.1090/S0002-9939-01-06305-5</doi>
 </article></entry>
 
 <entry id="GRAPE"><manual>
@@ -148,6 +152,7 @@
   <volume>14</volume>
   <pages>41-43</pages>
   <mrnumber>0565099 (81m:20045)</mrnumber>
+  <doi>10.1007/BF01078416</doi>
 </article></entry>
 
 <entry id="HicksMullenYucasZavislak08"><article>
@@ -164,6 +169,7 @@
   <number>7</number>
   <pages>615-622</pages>
   <mrnumber></mrnumber>
+  <doi>10.1080/00029890.2008.11920572</doi>
 </article></entry>
 
 <entry id="Higman74"><book>
@@ -231,6 +237,7 @@
   <pages>322-328</pages>
   <mrnumber>2352043</mrnumber>
   <note>DOI:&nbsp;10.1016/j.aam.2006.08.003</note>
+  <doi>10.1016/j.aam.2006.08.003</doi>
 </article></entry>
 
 <entry id="Kohl07b"><misc>
@@ -276,6 +283,7 @@
   <pages>117-120</pages>
   <mrnumber>2387919</mrnumber>
   <note>DOI:&nbsp;10.1142/S1793042108001237</note>
+  <doi>10.1142/S1793042108001237</doi>
 </article></entry>
 
 <entry id="Kohl08b"><article>
@@ -292,6 +300,7 @@
   <pages>545-581</pages>
   <mrnumber>2415857</mrnumber>
   <note>DOI:&nbsp;10.1016/j.jsc.2007.12.001</note>
+  <doi>10.1016/j.jsc.2007.12.001</doi>
 </article></entry>
 
 <entry id="Kohl09"><article>
@@ -309,6 +318,7 @@
   <pages>927-938</pages>
   <mrnumber>2593301</mrnumber>
   <note>DOI:&nbsp;10.1007/s00209-009-0497-8</note>
+  <doi>10.1007/s00209-009-0497-8</doi>
 </article></entry>
 
 <entry id="Kohl13"><article>
@@ -325,6 +335,7 @@
   <number>1</number>
   <pages>81-86</pages>
   <note>DOI:&nbsp;10.1515/jgt-2012-0031</note>
+  <doi>10.1515/jgt-2012-0031</doi>
 </article></entry>
 
 <entry id="Lagarias06"><misc>
@@ -377,6 +388,7 @@
   <volume>25</volume>
   <pages>274-278</pages>
   <mrnumber>0880462 (88f:11116)</mrnumber>
+  <doi>10.1016/0022-314X(87)90032-1</doi>
 </article></entry>
 
 <entry id="Mihailova58"><article>
@@ -434,6 +446,7 @@
   <volume>86</volume>
   <pages>185-218</pages>
   <mrnumber>1150010 (93b:11102)</mrnumber>
+  <doi>10.1002/sapm1992863185</doi>
 </article></entry>
 
 <entry id="Wirsching98"><book>
@@ -447,6 +460,7 @@
   <series>Lecture Notes in Mathematics</series>
   <isbn>3-540-63970-5</isbn>
   <mrnumber>1612686 (99g:11027)</mrnumber>
+  <doi>10.1007/BFb0095985</doi>
 </book></entry>
 
 </file>
