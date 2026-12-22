@@ -9588,9 +9588,216 @@ InstallMethod( CTCSCRSplit,
 ##
 #M  FactorizationIntoCSCRCT( <g> ) . . . . . for bijective rcwa mappings of Z
 ##
+##  Problem 17.59 in the Kourovka notebook asked whether CT(Z) is the setwise
+##  stabilizer of N_0 in RCWA(Z). This was answered in the positive in
+##
+##  Xue, Yang, Yao: Generation and finiteness properties of class
+##  transposition groups on the integers; preprint, 2026.
+##  https://doi.org/10.13140/RG.2.2.25764.72328
+##
+##  The code below is an implementation of the algorithm extracted from the
+##  proof of that result.
+##
+##  The old heuristics is still available via the option "UseHeuristics".
+##
 InstallMethod( FactorizationIntoCSCRCT,
-               "for bijective rcwa mappings of Z (RCWA)", true,
-               [ IsRcwaMappingOfZ ], 0,
+               "for bijective rcwa mappings of Z, algorithm (RCWA)",
+               true, [ IsRcwaMappingOfZ ], 10,
+
+  function ( g )
+
+    local  RhoP, FactorizationTame,
+           factors, elm, h, h1, h2, g0, g1,
+           g1_factors, h_factors, rhopq_factors,
+           ct, tau, rev, revert, src, img, cls, shift,
+           P, Q, cl, W, S, U, T, b, t, c, m, r, n, i;
+
+    RhoP := function ( P )
+
+      local  pre, rhoP, cl, r, m;
+
+      rhoP := [];
+      for cl in P do
+        r := Residue(cl);
+        m := Modulus(cl);
+        Add(rhoP,ResidueClass(2*r,2*m));
+        Add(rhoP,ResidueClass(2*r+1,2*m));
+      od;
+      pre := Concatenation(List(P,cl->SplittedClass(cl,2)));
+      return SparseRep(RcwaMapping(pre,rhoP));
+    end;
+
+    FactorizationTame := function ( g )
+
+      local  P, cycs, cyc, factors, i;
+
+      if IsOne(g) then
+        return [ g ];
+      fi; 
+      P       := RespectedPartition(g);
+      cycs    := Cycles(g,P);
+      factors := [];
+      for cyc in cycs do
+        for i in [2..Length(cyc)] do
+          Add(factors,SparseRep(ClassTransposition(cyc[1],cyc[i])));
+        od;
+      od;
+      return factors;  
+    end;
+
+    if   ValueOption("useheuristics") = true
+      or ValueOption("UseHeuristics") = true
+    then # use the old heuristics
+      TryNextMethod();
+    fi;
+
+    if not IsBijective(g) then return fail; fi;
+    if IsOne(g) then return [g]; fi;
+
+    g := SparseRep(g);
+
+    factors := []; elm := g;
+
+    if not IsClassWiseOrderPreserving(g) then
+
+      Info(InfoRCWA,1,"Making the permutation class-wise order-preserving.");
+
+      rev    := ClassWiseOrderReversingOn(g);
+      revert := [List(AsUnionOfFewClasses(rev  ),ClassReflection),
+                 List(AsUnionOfFewClasses(rev^g),ClassReflection)];
+      revert := List(revert,l->List(l,SparseRep));
+      if   Length(revert[1]) <= Length(revert[2])
+      then g := Product(revert[1])^-1 * g;
+      else g := g * Product(revert[2])^-1; fi;
+
+    else revert := [[],[]]; fi;
+
+    if not IsSignPreserving(g) then
+
+      Info(InfoRCWA,1,"Making the permutation sign-preserving.");
+
+      src := List(Coefficients(g),
+                  c->ResidueClassWithFixedRepresentative(c[2],c[1]));
+      img := List(src,cl->cl^g);
+      cls := Filtered(img,cl->not Representative(cl) in [0..Modulus(cl)-1]);
+      cls := Concatenation(List(cls,Classes));
+
+      shift := List(cls,cl->ClassShift(cl[2] mod cl[1],cl[1])^Floor(cl[2]/cl[1]));
+      shift := List(shift,SparseRep);
+
+      g := g * Product(shift)^-1;
+
+    else shift := []; fi;
+
+    if not IsSignPreserving(g) then
+      Error("FactorizationIntoCSCRCT: Internal error!");
+    fi;
+
+    if Loops(g) = [] and IsTame(g) then
+
+      factors := FactorizationTame(g);
+
+    else
+
+      tau := SparseRep(ClassTransposition(0,2,1,2));
+
+      if Intersection(Support(g),ResidueClass(1,2)) = [] then
+        W := ResidueClass(1,2);
+      else
+        n := 1;
+        while n^g = n do
+          n := n + 2;
+        od;
+        b  := 2^(Valuation(n^g-n,2) + 1);
+        cl := ResidueClass(First(Coefficients(g),c->n mod c[2] = c[1]){[1,2]});
+        W  := First(SplittedClass(cl,b),c->n in c);
+        c  := SparseRep(ClassTransposition(W,W^g));
+        g  := g * c;
+      fi;
+
+      P := Concatenation(List(LargestSourcesOfAffineMappings(g),
+                              AsUnionOfFewClasses));
+      Q := P^g;
+
+      S := Difference(Integers,W);
+      U := Filtered(AllResidueClassesModulo(Integers,Mod(W)),cl->IsSubset(S,cl));
+      t := Length(U);
+
+      b := 2;
+      while b < t do
+        b := 2 * b;
+      od;
+      T := SplittedClass(W,b){[1..t]};
+
+      h1 := List([1..t],j->SparseRep(ClassTransposition(U[j],T[j])));
+      h2 := List([1..t],j->SparseRep(ClassTransposition(T[j],2*U[j])));
+
+      Info(InfoRCWA,1,"h1 = ",ViewString(h1));
+      Info(InfoRCWA,1,"h2 = ",ViewString(h2));
+
+      h := Product(h1) * Product(h2);
+
+      g0 := g^h;
+
+      g1_factors := Concatenation(FactorizationTame(RhoP(P)^-1),h1,h2);
+      Info(InfoRCWA,1,"|g1_factors| = ",Length(g1_factors));
+
+      h_factors := Reversed(Concatenation(h1,h2));
+      for i in [1..Length(h_factors)] do
+        ct := h_factors[i];
+        Info(InfoRCWA,1,"h(",i,"/",Length(h_factors),
+                        "): Factoring conjugate of ",ct);
+        Append(g1_factors,FactorizationTame(ct^(g0^-1)));
+      od;
+      rhopq_factors := FactorizationTame(RhoP(Q));
+      for i in [1..Length(rhopq_factors)] do
+        ct := rhopq_factors[i];
+        Info(InfoRCWA,1,"RhoP(Q)(",i,"/",Length(rhopq_factors),
+                        "): Factoring conjugate of ",ct);
+        Append(g1_factors,FactorizationTame(ct^(g0^-1)));
+      od;
+
+      factors := Concatenation(h1,h2,[tau],g1_factors,[tau],
+                               Reversed(h2),Reversed(h1),[c]);
+
+    fi;
+
+    Info(InfoRCWA,1,"|factors| = ",Length(factors));
+
+    factors := Concatenation(factors,shift);
+
+    if Length(revert[1]) <= Length(revert[2]) then
+      factors := Concatenation(revert[1],factors);
+    else
+      factors := Concatenation(factors,revert[2]);
+    fi;
+
+    factors := Filtered(factors,fact->not IsOne(fact));
+
+    Info(InfoRCWA,1,"|factors| = ",Length(factors));
+
+    if ValueOption("NC") <> true then
+      Info(InfoRCWA,1,"Checking the result.");
+      if Product(factors) <> elm then
+        Error("FactorizationIntoCSCRCT: Internal error!");
+      fi;
+    fi;
+
+    return factors;
+
+  end );
+
+#############################################################################
+##
+#M  FactorizationIntoCSCRCT( <g> ) . . . . . for bijective rcwa mappings of Z
+##
+##  The old heuristic method in use for something like 20 years
+##  before Xue, Yang and Yao gave their positive answer to Problem 17.59
+##  in the Kourovka notebook.
+##
+InstallMethod( FactorizationIntoCSCRCT,
+               "for bijective rcwa mappings of Z, heuristic method (RCWA)",
+               true, [ IsRcwaMappingOfZ ], 0,
 
   function ( g )
 
