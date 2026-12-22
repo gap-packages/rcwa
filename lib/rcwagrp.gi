@@ -886,7 +886,9 @@ InstallMethod( \in,
     R := Support(CT_R);
     if IsIntegers(R) or IsZ_pi(R) then 
       if not IsClassWiseOrderPreserving(g) then return false; fi;
-      if IsIntegers(R) and not IsSignPreserving(g) then return false; fi;
+      if IsIntegers(R) then
+        return IsSignPreserving(g); # Theorem A in Xue, Yang, Yao 2026  
+      fi;
       if   Minimum([0..Mod(g)-1]^g) < 0
         or Maximum([-Mod(g)..-1]^g) >= 0
       then return false; fi;
@@ -1000,8 +1002,13 @@ InstallMethod( IsSubset,
 ##
 #V  NrElementsOfCTZWithGivenModulus
 ##
-##  The numbers of elements of CT(Z) of given order m <= 24, subject to the
-##  conjecture that CT(Z) is the setwise stabilizer of N_0 in RCWA(Z).
+##  The numbers of elements of CT(Z) of given order m <= 24.
+##
+##  This is based on Theorem A in Xue, Yang, Yao: Generation and Finiteness
+##  Properties of Class Transposition Groups on the Integers;
+##  https://doi.org/10.13140/RG.2.2.25764.72328
+##  That theorem says that CT(Z) is the setwise stabilizer of the
+##  nonnegative integers in RCWA(Z).
 ##
 BindGlobal( "NrElementsOfCTZWithGivenModulus",
 [ 1, 1, 17, 238, 4679, 115181, 3482639, 124225680, 5114793582, 238618996919, 
@@ -1016,7 +1023,10 @@ BindGlobal( "NrElementsOfCTZWithGivenModulus",
 ## 
 #F  AllElementsOfCTZWithGivenModulus( m ) .  elements of CT(Z) with modulus m
 ##
-##  Assumes the conjecture that CT(Z) is the setwise stabilizer of the
+##  This function is based on Theorem A in Xue, Yang, Yao: Generation and
+##  Finiteness Properties of Class Transposition Groups on the Integers;
+##  https://doi.org/10.13140/RG.2.2.25764.72328
+##  That theorem says that CT(Z) is the setwise stabilizer of the
 ##  nonnegative integers in RCWA(Z).
 ##
 InstallGlobalFunction( AllElementsOfCTZWithGivenModulus,
@@ -1936,17 +1946,22 @@ InstallGlobalFunction( NrConjugacyClassesOfRCWAZOfOrder,
 ##
 #F  NrConjugacyClassesOfCTZOfOrder( <ord> ) . . . #Ccl of CT(Z) / order <ord>
 ##
+##  This function is based on Theorem A in Xue, Yang, Yao: Generation and
+##  Finiteness Properties of Class Transposition Groups on the Integers;
+##  https://doi.org/10.13140/RG.2.2.25764.72328
+##  That theorem says that CT(Z) is the setwise stabilizer of the
+##  nonnegative integers in RCWA(Z).
+##
 InstallGlobalFunction( NrConjugacyClassesOfCTZOfOrder,
 
   function ( ord )
-    if   not IsPosInt(ord) then return 0;
-    elif ord = 1 then return 1;
-    else Info(InfoWarning,1,"Function `NrConjugacyClassesOfCTZOfOrder' ",
-                            "assumes the conjecture ");
-         Info(InfoWarning,1,"that CT(Z) is the setwise ",
-                            "stabilizer of N_0 in RCWA(Z).");
-         return Length(Filtered(Combinations(DivisorsInt(ord)),
-                                l -> l <> [] and Lcm(l) = ord));
+    if not IsPosInt(ord) then
+      return 0;
+    elif ord = 1 then
+      return 1;
+    else
+      return Length(Filtered(Combinations(DivisorsInt(ord)),
+                             l -> l <> [] and Lcm(l) = ord));
     fi;
   end );
 
