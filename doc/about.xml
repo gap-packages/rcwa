@@ -8,7 +8,7 @@
 
 <Index Key="Collatz conjecture">Collatz conjecture</Index>
 <Index Key="Collatz conjecture">Collatz mapping</Index>
-This package permits to compute in monoids, in particular groups,
+This package permits one to compute in monoids, in particular groups,
 whose elements are <E>residue-class-wise affine</E> mappings.
 Probably the widest-known occurrence of such a mapping is in the statement
 of the <M>3n+1</M> conjecture, which asserts that iterated application of
@@ -63,7 +63,7 @@ The purpose of this package is twofold:
 
 </List>
 
-In principle this package permits to construct and investigate all groups
+In principle this package permits one to construct and investigate all groups
 which have faithful representations as residue-class-wise affine groups.
 Among many others, the following groups and their subgroups belong to this
 class:
@@ -94,7 +94,7 @@ class:
 
 </List>
 
-This list permits already to conclude that there are finitely generated
+This list permits one already to conclude that there are finitely generated
 residue-class-wise affine groups which do not have finite presentations,
 and such with algorithmically unsolvable membership problem.
 However the list is certainly by far not exhaustive, and using this

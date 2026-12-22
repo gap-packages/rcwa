@@ -120,7 +120,7 @@ modulus&nbsp;<M>m</M> and the coefficients <M>a_{r(m)}</M>,
 <M>b_{r(m)}</M> and&nbsp;<M>c_{r(m)}</M> for <M>r(m)</M> running over the
 residue classes (mod&nbsp;<M>m</M>). <P/>
 
-This can be done easiest by <C>RcwaMapping( <A>coeffs</A> )</C>, where
+This can be done most easily by <C>RcwaMapping( <A>coeffs</A> )</C>, where
 <A>coeffs</A> is a list of <M>m</M> coefficient triples
 <C>coeffs[</C><M>r+1</M><C>]&nbsp;= [</C><M>a_{r(m)}</M>, <M>b_{r(m)}</M>,
 <M>c_{r(m)}</M><C>]</C>, with <M>r</M> running from 0 to&nbsp;<M>m-1</M>.
@@ -421,7 +421,7 @@ Rcwa permutation of GF(2^3)[x] with modulus x, of order 7
 whether a given rcwa mapping belongs to the corresponding series. <P/>
 
 In the sequel we describe the general-purpose constructor for rcwa
-mappings. The constructor may look a bit technical on a first glance,
+mappings. The constructor may look a bit technical at a first glance,
 but knowing all possible ways of entering an rcwa mapping is by no means
 necessary for understanding this manual or for using this package.
 
@@ -606,7 +606,7 @@ written to a <C>String</C>. The output of the <C>View</C> method is kept
 reasonably short. In most cases it does not describe an rcwa mapping
 completely. In these cases the output is enclosed in brackets.
 There are options <C>CycleNotation</C>, <C>AsClassMapping</C>,
-<C>PrintNotation</C> and <C>AbridgedNotation</C> to take influence on
+<C>PrintNotation</C> and <C>AbridgedNotation</C> to influence
 how certain rcwa mappings are shown. These options can either be not set,
 set to <C>true</C> or set to <C>false</C>.
 If the option <C>CycleNotation</C> is set, it is tried harder to write
@@ -1912,7 +1912,7 @@ The product of two rcwa mappings in sparse representation is in sparse
 representation again, just like the product of two rcwa mappings in
 standard representation is in standard representation. Also, inverses
 are in the same representation. The product of two rcwa mappings in
-different representation may be in any of the representations of the
+different representations may be in any of the representations of the
 factors.
 
 <ManSection>
