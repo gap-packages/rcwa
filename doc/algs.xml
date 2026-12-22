@@ -262,13 +262,14 @@ algorithms and methods can be found in&nbsp;<Cite Key="Kohl08b"/>.
     <C>Factorization(<A>g</A>)</C>
   </Mark>
   <Item>
-    The method used here is rather sophisticated, and will likely
-    some time be published elsewhere. At the moment termination is not
-    guaranteed, but in case of termination the result is certain.
-    The strategy is roughly first to make the mapping class-wise
-    order-preserving and balanced, and then to remove all prime factors
-    from multiplier and divisor one after the other in decreasing order
-    by dividing by appropriate class transpositions.
+    Uses the algorithm derived from the proof that CT(&ZZ;) is the setwise
+    stabilizer of &NN;_0 in RCWA(&ZZ;) in Xue, Yang,
+    Yao&nbsp;<Cite Key="XueYangYao26"/> (by default),
+    or a sophisticated heuristics (if the option "UseHeuristics" is set). 
+    The strategy of the heuristics is roughly first to make the mapping
+    class-wise order-preserving and balanced, and then to remove all prime
+    factors from multiplier and divisor one after the other in decreasing
+    order by dividing by appropriate class transpositions.
     The remaining integral mapping can be factored in a similar way
     as a permutation of a finite set can be factored into transpositions.
   </Item>

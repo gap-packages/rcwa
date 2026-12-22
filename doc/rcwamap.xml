@@ -173,7 +173,7 @@ gap> Cycle(a,44);
 ]]></Example>
 
 <Alt Only="LaTeX">\noindent</Alt>
-There is computational evidence for the conjecture that any
+It follows from Xue, Yang, Yao&nbsp;<Cite Key="XueYangYao26"/> that every
 residue-class-wise affine permutation of&nbsp;&ZZ; can be
 factored into members of the following three series of permutations of
 particularly simple structure
@@ -1178,14 +1178,15 @@ Label="for an epi. from a free group to an rcwa group"/>.
   <Oper Name="CTCSCRSplit" Arg="g" Label="for an rcwa permutation of Z"/>
   <Returns>
     a list of 3 rcwa permutations <M>a</M>, <M>b</M> and <M>c</M> whose
-    product equals <A>g</A>, where <M>a</M> fixes the nonnegative integers
-    setwise, <M>b</M> is integral and class-wise order-preserving and
+    product equals <A>g</A>, where <M>a</M> is an element of CT(&ZZ;),
+    <M>b</M> is integral and class-wise order-preserving and
     <M>c</M> is integral.
   </Returns>
   <Description>
-    Assuming the hypothesis that CT(&ZZ;) is the group of all rcwa
-    permutations of &ZZ; which fix the nonnegative integers setwise,
-    <M>a</M> is always an element of CT(&ZZ;).
+    The existence of such a factorization is guaranteed
+    by&nbsp;<Cite Key="XueYangYao26"/>, Theorem A, which says that
+    CT(&ZZ;) is the group of all rcwa permutations of &ZZ; which fix
+    the nonnegative integers setwise.
 <Example><![CDATA[
 gap> g := ClassTransposition(0,4,1,6)*ClassShift(2,5)*ClassReflection(2,3);
 <rcwa permutation of Z with modulus 180>
@@ -1210,42 +1211,41 @@ gap> List(facts,IsClassWiseOrderPreserving);
   <Meth Name="Factorization" Arg="g" Label="for an rcwa permutation of Z"/>
   <Returns>
     a factorization of the rcwa permutation&nbsp;<A>g</A> of&nbsp;&ZZ;
-    into class shifts, class reflections and class transpositions, provided
-    that such a factorization exists and the method finds it.
+    into class shifts, class reflections and class transpositions.
   </Returns>
   <Description>
-    The method may return <C>fail</C>, stop with an error message or run
-    into an infinite loop. If it returns a result, this result is always
-    correct. <P/>
+    The method uses the algorithm extracted from the proof that CT(&ZZ;)
+    is the setwise stabilizer of &NN;_0 in RCWA(&ZZ;) which is given in
+    Xue, Yang, Yao&nbsp;<Cite Key="XueYangYao26"/>.
+    Information about the progress of the factorization process can be
+    obtained by setting the info level of the Info class
+    <Ref InfoClass="InfoRCWA"/> to&nbsp;1.
+    By default, at the end it is checked whether the product of the
+    determined factors indeed equals <A>g</A>. This check can be
+    suppressed by setting the option <A>NC</A>. <P/>
 
-    The problem of obtaining a factorization as described is algorithmically
-    difficult, and this factorization routine is currently perhaps the most
-    sophisticated part of the &RCWA; package. Information about the
-    progress of the factorization process can be obtained by setting the
-    info level of the Info class <Ref InfoClass="InfoRCWA"/> to&nbsp;2. <P/>
-
-    By default, prime switches (<M>\rightarrow</M>
-    <Ref Func="PrimeSwitch" Label="p"/>) are taken as one factor. 
-    If the option <A>ExpandPrimeSwitches</A> is set, they are each
-    decomposed into the 6 class transpositions given in the definition. <P/>
-
-    By default, the factoring process begins with splitting off factors
+    The old heuristic method which was in use for about 20 years before
+    Xue, Yang and Yao obtained that result is still available via the
+    option <C>UseHeuristics</C>, since for some inputs the performance of
+    that method is still better, or the returned list of factors
+    is much shorter.
+    By default, that method writes prime switches (<M>\rightarrow</M>
+    <Ref Func="PrimeSwitch" Label="p"/>) as one factor.
+    If the option <A>ExpandPrimeSwitches</A> is set, they are
+    each decomposed into the 6 class transpositions given in the definition.
+    By default, the heuristic method begins with splitting off factors
     from the right. This can be changed by setting the option
-    <A>Direction</A> to <C>"from the left"</C>. <P/>
-
+    <A>Direction</A> to <C>"from the left"</C>.
     By default, a reasonably coarse respected partition of the integral
-    mapping occurring in the final stage of the algorithm is computed.
+    mapping occurring in the final stage of the method is computed.
     This can be suppressed by setting the option <A>ShortenPartition</A>
     equal to <C>false</C>. <P/>
 
-    By default, at the end it is checked whether the product of the
-    determined factors indeed equals <A>g</A>. This check can be
-    suppressed by setting the option <A>NC</A>.
 <Example><![CDATA[
 gap> Factorization(Comm(ClassShift(0,3)*ClassReflection(1,2),
 >                       ClassShift(0,2)));
-[ ClassReflection( 2(3) ), ClassShift( 2(6) )^-1, ( 0(6), 2(6) ), 
-  ( 0(6), 5(6) ) ]
+[ ClassReflection( 2(3) ), ( 0(6), 2(6) ), ( 0(6), 5(6) ), 
+  ClassShift( 5(6) )^-1 ]
 ]]></Example>
   </Description>
 </ManSection>
@@ -1256,8 +1256,8 @@ Collatz' permutation is factored. Lothar Collatz has investigated this
 permutation in&nbsp;1932. Its cycle structure is unknown so far. <P/>
 
 The permutations of the following kind play an important role in
-factoring rcwa permutations of&nbsp;&ZZ; into class shifts,
-class reflections and class transpositions:
+the old heuristic method for factoring rcwa permutations of&nbsp;&ZZ;
+into class shifts, class reflections and class transpositions:
 
 <ManSection>
   <Meth Name="PrimeSwitch" Arg="p" Label="p"/>

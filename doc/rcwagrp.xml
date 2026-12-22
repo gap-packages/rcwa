@@ -491,11 +491,11 @@ gap> ShortOrbits(Mirrored(G),[-100..100],100);
   <C>NrElementsOfCTZWithGivenModulus</C>
 </Index>
 
-Under the hypothesis that CT(&ZZ;) is the setwise
-stabilizer of <M>&NN;_0</M> in RCWA(&ZZ;), the elements of CT(&ZZ;) with
-modulus dividing a given positive integer <M>m</M> are parametrized by
-the ordered partitions of &ZZ; into <M>m</M> residue classes.
-The list of these elements for given <M>m</M> can be obtained by
+As a consequence of&nbsp;<Cite Key="XueYangYao26"/>, Theorem A,
+the elements of CT(&ZZ;) with modulus dividing a given positive integer
+<M>m</M> are parametrized by the ordered partitions of &ZZ; into <M>m</M>
+residue classes.
+The list of all elements with a given modulus <M>m</M> can be obtained by
 the function <C>AllElementsOfCTZWithGivenModulus</C>, and the numbers
 of such elements for <M>m \leq 24</M> are stored in the list
 <C>NrElementsOfCTZWithGivenModulus</C>.
@@ -509,10 +509,9 @@ gap> NrElementsOfCTZWithGivenModulus{[1..8]};
   <C>NrConjugacyClassesOfCTZOfOrder</C>
 </Index>
 
-The number of conjugacy classes of CT(&ZZ;) of elements of
-given order is also known under the hypothesis that CT(&ZZ;) is the setwise
-stabilizer of <M>&NN;_0</M> in RCWA(&ZZ;). It can be determined by the
+The number of conjugacy classes of CT(&ZZ;) can be determined by the
 function <C>NrConjugacyClassesOfCTZOfOrder</C>.
+This function is also based on&nbsp;<Cite Key="XueYangYao26"/>, Theorem A.
 
 </Section>
 
@@ -629,7 +628,7 @@ A consequence of this is that a membership test <Q><C>g in G</C></Q> may
 run into an infinite loop if the rcwa permutation <C>g</C> is not an
 element of the rcwa group <C>G</C>. For tame rcwa groups however
 membership can always be decided. For wild rcwa groups, membership can
-very often be decided quite quickly as well, but -- as said -- not always. 
+very often be decided quite quickly as well, but -- as said -- not always.
 Anyway, if <C>g</C> is contained in <C>G</C>, the membership test will
 eventually always return <C>true</C>, provided that there are sufficient
 computing resources available (memory etc.). <P/>
@@ -980,39 +979,42 @@ gap> SimplifiedCertificate(last);
 rec( classes := [ [ 1(2) ], [ 2(4) ], [ 4(12) ], [ 0(12), 8(12) ] ], 
   complete := true, 
   phi := [ a, b, c ] -> [ ( 0(2), 1(2) ), ( 0(3), 2(3) ), ( 1(2), 2(4) ) 
-     ], smallpointbound := 4, status := "transitive", 
+     ], smallpointbound := 0, status := "transitive", 
   words := [ a, c, a*b, b*c ] )
 gap> G := Group(List([[0,2,1,2],[1,2,2,4],[1,4,2,6]],
 >                    ClassTransposition));              # '3n+1 group'
 <(0(2),1(2)),(1(2),2(4)),(1(4),2(6))>
 gap> cert := TryToComputeTransitivityCertificate(G,10);
-rec(
+rec( 
   classes := [ [ 1(2) ], [ 2(4) ], [ 4(32) ], [ 8(24), 44(48), 20(96) ], 
-      [ 0(24), 16(24) ] ], complete := false, 
-  phi := [ a, b, c ] -> [ ( 0(2), 1(2) ), ( 1(2), 2(4) ), ( 1(4), 2(6) ) 
-     ], remaining := [ 12(48), 28(48), 52(96), 84(96) ], 
-  smallpointbound := 42, status := "unclear", 
-  words := [ a, b, (a*c)^2*b*a*b, c, a*c*b ] )
-gap> Union(Flat(cert.classes));
-<union of 90 residue classes (mod 96) (6 classes)>
-gap> Difference(Integers,Union(Flat(cert.classes)));
-12(48) U 28(48) U 52(96) U 84(96)
-gap> cert := TryToComputeTransitivityCertificate(G,20); # try larger bound
-rec(
-  classes := [ [ 1(2) ], [ 2(4) ], [ 4(32) ], [ 8(24), 44(48), 20(96) ], 
-      [ 0(24), 16(24) ], [ 12(768), 268(768) ], [ 28(768), 540(768) ] ], 
-  complete := false, 
+      [ 0(24), 16(24) ], [ 60(144), 276(288) ] ], complete := false, 
   phi := [ a, b, c ] -> [ ( 0(2), 1(2) ), ( 1(2), 2(4) ), ( 1(4), 2(6) ) 
      ], 
-  remaining := [ 52(96), 84(96), 60(192), 108(192), 124(192), 172(192), 
-      76(384), 204(384), 220(384), 348(384), 156(768), 396(768), 
-      412(768), 652(768) ], smallpointbound := 1074, status := "unclear", 
-  words := [ a, b, (a*c)^2*b*a*b, c, a*c*b, (a*c)^3*b*c*b*a*b, 
-      (a*c)^4*b*a*b*a*b ] )
+  remaining := [ 28(48), 52(96), 12(144), 108(144), 84(288), 180(288) ], 
+  smallpointbound := 42, status := "unclear", 
+  words := [ a, b, (a*c)^2*b*a*b, c, a*c*b, a*b*c*a*c ] )
+gap> Union(Flat(cert.classes));
+<union of 273 residue classes (mod 288) (8 classes)>
 gap> Difference(Integers,Union(Flat(cert.classes)));
-<union of 44 residue classes (mod 768) (14 classes)>
+<union of 15 residue classes (mod 288) (6 classes)>
+gap> cert := TryToComputeTransitivityCertificate(G,20); # try larger bound
+rec( 
+  classes := [ [ 1(2) ], [ 2(4) ], [ 4(32) ], [ 8(24), 44(48), 20(96) ], 
+      [ 0(24), 16(24) ], [ 60(144), 276(288) ], 
+      [ 172(384), 364(384), 108(1152), 300(1152), 684(1152), 876(1152), 
+          76(1536), 588(4608), 2124(4608) ] ], complete := false, 
+  phi := [ a, b, c ] -> [ ( 0(2), 1(2) ), ( 1(2), 2(4) ), ( 1(4), 2(6) ) 
+     ], 
+  remaining := [ 28(96), 52(96), 84(288), 156(288), 180(288), 252(288), 
+      268(384), 460(768), 12(1152), 396(1152), 844(1536), 972(2304), 
+      1740(2304), 2892(4608), 4428(4608) ], smallpointbound := 2526, 
+  status := "unclear", 
+  words := [ a, b, (a*c)^2*b*a*b, c, a*c*b, a*b*c*a*c, 
+      a*c*a*(c*a*c*b)^2*a*b ] )
+gap> Difference(Integers,Union(Flat(cert.classes)));
+<union of 195 residue classes (mod 4608) (15 classes)>
 gap> Intersection([0..100],last);
-[ 52, 60, 76, 84 ]
+[ 12, 28, 52, 84 ]
 ]]></Example>
 
 <Index Key="LowerBoundOnDegreeOfTransitivity"
@@ -1050,6 +1052,7 @@ gap> LowerBoundOnDegreeOfTransitivity(G,10000,1000:ReturnChain);
   <rcwa group over Z with 4 generators>, 
   <rcwa group over Z with 4 generators>, 
   <rcwa group over Z with 4 generators> ]
+gap> List(last,Support);
 [ Integers, Z \ [ 0 ], Z \ [ 0, 1 ], Z \ [ 0, 1, 2 ], Z \ [ 0, 1, 2, 3 ] 
  ]
 ]]></Example>
@@ -1077,8 +1080,8 @@ This operation returns a record with the following components:
   <Mark><C>D</C></Mark>
   <Item>
     A list of residue class unions whose union is a (not necessarily proper)
-    superset of the complement of <C>R</C> in &ZZ;. The intersection of <C>R</C>
-    and the union of the sets in <C>D</C> is always finite.
+    superset of the complement of <C>R</C> in &ZZ;. The intersection of
+    <C>R</C> and the union of the sets in <C>D</C> is always finite.
   </Item>
 
   <Mark><C>g</C></Mark>
