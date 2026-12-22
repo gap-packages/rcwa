@@ -289,7 +289,7 @@ false
 gap> Sign(ct);
 1
 gap> Factorization(ct);
-[ ClassShift( 1(20) )^-57, ClassShift( 0(2) )^57, ( 0(2), 1(20) ) ]
+[ ( 0(2), 1(20) ), ClassShift( 1(20) )^57, ClassShift( 0(2) )^-57 ]
 gap> Product(last)/ct;
 IdentityMapping( Integers )
 gap> TransposedClasses(ct);

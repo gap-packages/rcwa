@@ -188,7 +188,7 @@ Rcwa mapping of Z with modulus 6
         \
 
 gap> FactorizationIntoCSCRCT(g);
-[ ClassShift( 5(6) ), ClassShift( 1(3) )^2 ]
+[ ClassShift( 1(3) )^2, ClassShift( 5(6) ) ]
 gap> String(g);
 "RcwaMapping( [ [ 1, 0, 1 ], [ 1, 6, 1 ], [ 1, 0, 1 ], [ 1, 0, 1 ], [ 1, 6, 1 \
 ], [ 1, 6, 1 ] ] )"
@@ -205,8 +205,8 @@ true
 gap> g := ClassShift(0,2)*ClassTransposition(0,3,1,3);            
 <rcwa permutation of Z with modulus 6>
 gap> Factorization(RCWA(Integers),g);
-[ ClassShift( 4(6) ), ( 0(6), 2(6) ), ( 0(6), 3(6) ), ( 0(6), 4(6) ), 
-  ( 0(6), 1(6) ) ]
+[ ( 0(6), 2(6) ), ( 0(6), 3(6) ), ( 0(6), 4(6) ), ( 0(6), 1(6) ), 
+  ClassShift( 1(6) ) ]
 gap> Product(last)=g;
 true
 gap> Factorization(CT(Integers),g);
@@ -266,7 +266,7 @@ Rcwa mapping of Z with modulus 2
 gap> Display(RcwaMapping([[1,1,1]]):AsTable);
 Rcwa mapping of Z: n -> n + 1
 gap> g := ClassTransposition(0,2,1,4)*ClassTransposition(0,2,1,2);;
-gap> LaTeXStringRcwaMapping(g:Factorization);
+gap> LaTeXStringRcwaMapping(g:Factorization,UseHeuristics);
 "      &\\tau \\cdot \\tau_{1(2),0(4)}\n"
 gap> g := ClassTransposition(0,2,1,4)*ClassTransposition(0,2,1,2);;
 gap> h := ClassTransposition(0,2,1,6)*ClassTransposition(0,2,1,2);;
@@ -696,7 +696,7 @@ gap> perm := RcwaMapping([List([[0,4],[1,6],[2,12],[11,12],[3,6]],
 >                              ResidueClass)]);
 ( 0(4), 1(6), 2(12), 11(12), 3(6) )
 gap> Factorization(perm);
-[ ( 1(6), 3(6) ), ( 2(12), 11(12) ), ( 3(6), 2(12) ), ( 0(4), 1(6) ) ]
+[ ( 0(4), 1(6) ), ( 0(4), 2(12) ), ( 0(4), 11(12) ), ( 0(4), 3(6) ) ]
 gap> Cycle(perm,ResidueClass(0,4));
 [ 0(4), 1(6), 2(12), 11(12), 3(6) ]
 gap> u := RcwaMapping([[3,0,5],[9,1,5],[3,-1,5],[9,-2,5],[9,4,5]]);;
@@ -1654,31 +1654,32 @@ gap> DecreasingOn(a^2);
 gap> DecreasingOn(a^3);
 <union of 8 residue classes (mod 16) (6 classes)>
 gap> FactorizationIntoCSCRCT(ab);
-[ ClassShift( 7(9) ), ClassShift( 1(9) )^-1, ( 1(9), 4(9) ), ( 1(9), 7(9) ), 
-  ( 6(18), 15(18) ), ( 5(9), 15(18) ), ( 4(9), 15(18) ), ( 5(9), 6(18) ), 
-  ( 4(9), 6(18) ) ]
+[ ( 1(9), 15(18) ), ( 1(9), 5(9) ), ( 1(9), 6(18) ), ( 1(9), 4(9) ), 
+  ( 1(9), 7(9) ), ClassShift( 15(18) )^-1, ClassShift( 1(9) ) ]
 gap> Product(last) = ab;
 true
 gap> Factorization(Comm(g,h));
-[ ClassShift( 3(6) )^2, ClassShift( 2(3) )^-2, ( 0(6), 3(6) ) ]
+[ ( 0(6), 3(6) ), ClassShift( 2(3) )^-2, ClassShift( 0(6) )^2 ]
 gap> Product(last) = Comm(g,h);
 true
-gap> FactorizationIntoGenerators(nu*nu^a);
+gap> FactorizationIntoGenerators(nu*nu^a:UseHeuristics);
 [ ClassShift( 5(6) ), ClassShift( 4(6) ), ( 0(6), 1(6) ), ( 0(6), 5(6) ), 
   ( 0(6), 3(6) ), ( 0(6), 4(6) ), ( 0(6), 2(6) ), ( 2(3), 3(6) ), 
   ( 1(3), 3(6) ), ( 2(3), 0(6) ), ( 1(3), 0(6) ) ]
+gap> Product(last) = nu*nu^a;
+true
 gap> List([t,nu,tau,nu^2,nu^-1,t*nu],Factorization);
 [ [ ClassReflection( Z ) ], [ ClassShift( Z ) ], [ ( 0(2), 1(2) ) ], 
   [ ClassShift( Z )^2 ], [ ClassShift( Z )^-1 ], 
   [ ClassReflection( Z ), ClassShift( Z ) ] ]
-gap> Factorization(g^ClassReflection(0,4));
+gap> Factorization(g^ClassReflection(0,4):UseHeuristics);
 [ ClassShift( 8(12) ), ClassShift( 3(6) ), ( 1(6), 5(6) ), ( 1(6), 3(6) ), 
   ( 0(12), 10(12) ), ( 0(12), 6(12) ), ( 0(12), 8(12) ), ( 10(12), 16(24) ), 
   ( 8(12), 16(24) ), ( 10(12), 4(24) ), ( 8(12), 4(24) ), ( 1(6), 4(12) ), 
   ( 1(6), 2(12) ), ClassReflection( 4(6) ), ClassReflection( 2(24) ) ]
 gap> FactorizationIntoCSCRCT((ClassShift(1,3)*ClassReflection(0,2))^a);
-[ ClassShift( 15(18) ), ( 1(9), 5(9) ), ( 5(9), 15(18) ), ( 1(9), 15(18) ), 
-  ( 5(9), 6(18) ), ( 1(9), 6(18) ), ClassReflection( 0(3) ) ]
+[ ( 1(9), 6(18) ), ( 1(9), 5(9) ), ( 1(9), 15(18) ), ClassShift( 1(9) ), 
+  ClassReflection( 0(3) ) ]
 gap> 2*a*RightInverse(2*a);
 IdentityMapping( Integers )
 gap> Display(CommonRightInverse(RcwaMapping([[2,0,1]]),
@@ -1933,12 +1934,8 @@ gap> List([1..3],
 >                         Difference(Integers,ResidueClass(i-1,3))]));
 [ (1,2), (1,2), (1,2) ]
 gap> List(GeneratorsOfGroup(G),Factorization);
-[ [ ( 1(3), 2(3) ), ( 0(6), 3(6) ), ( 2(3), 3(6) ), ( 1(3), 3(6) ), 
-      ( 2(3), 0(6) ), ( 1(3), 0(6) ) ], 
-  [ ( 0(3), 2(3) ), ( 1(6), 4(6) ), ( 2(3), 4(6) ), ( 0(3), 4(6) ), 
-      ( 2(3), 1(6) ), ( 0(3), 1(6) ) ], 
-  [ ( 0(3), 1(3) ), ( 2(6), 5(6) ), ( 1(3), 5(6) ), ( 0(3), 5(6) ), 
-      ( 1(3), 2(6) ), ( 0(3), 2(6) ) ] ]
+[ [ ( 1(3), 0(6) ), ( 2(3), 3(6) ) ], [ ( 0(3), 1(6) ), ( 2(3), 4(6) ) ], 
+  [ ( 0(3), 2(6) ), ( 1(3), 5(6) ) ] ]
 gap> List([1..3],k->Length(Ball(G,One(G),k)));
 [ 4, 10, 22 ]
 gap> [ g^2, g^8 ];
