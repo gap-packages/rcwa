@@ -259,18 +259,20 @@ gap> LoadDatabaseOfGroupsGeneratedBy3ClassTranspositions();
 "3CTsGroups6"
 gap> AssignGlobals(3CTsGroups6); # for convenience
 The following global variables have been assigned:
-[ "3CTsGroupsWithGivenOrbit", "Id3CTsGroup", 
+[ "3CTsGroupsWithGivenOrbit", "D0pos", "D0xC2pos", "Id3CTsGroup", 
   "ProbablyFixesDigitSumsModulo", "ProbablyStabilizesDigitSumsModulo", 
-  "TriangleTypes", "abc_torsion", "chains", "conjugacyclasses", "cts", 
-  "cyclist", "degrees", "epifromfpgroupto_ct23z", 
-  "epifromfpgrouptocollatzgroup_c", "epifromfpgrouptocollatzgroup_t", 
-  "equalityclasses", "finiteorbits", "freeproductcandidates", 
-  "freeproductlikes", "groups", "grps", "intransitivemodulo", 
+  "TriangleTypes", "abc_torsion", "abelian", "abelianinvariants", 
+  "chains", "compositionfactors", "conjugacyclasses", "cts", "cyclist", 
+  "degrees", "epifromfpgroupto_ct23z", "epifromfpgrouptocollatzgroup_c", 
+  "epifromfpgrouptocollatzgroup_t", "equalityclasses", "finiteorbits", 
+  "freeproductcandidates", "freeproductlikes", "groups", 
+  "growthsequences", "grps", "intransitivemodulo", "metabelian", 
   "minwordlengthcoprimemultdiv", "minwordlengthnonbalanced", "mods", 
-  "orbitgrowthtype", "orbitlengths", "partitionlengths", "permgroupgens",
-  "redundant_generator", "refinementseqlngs", "respectedpartitions", 
-  "samegroups", "shortresidueclassorbitlengths", "sizes", "sizespos", 
-  "sizesset", "spheresizebound_12", "spheresizebound_24", 
+  "non_abc_cycle_orbitcounts", "orbitgrowthtype", "orbitlengths", 
+  "partitionlengths", "permgroupgens", "redundant_generator", 
+  "refinementseqlngs", "respectedpartitions", "samegroups", 
+  "shortresidueclassorbitlengths", "sizes", "sizespos", "sizesset", 
+  "solvable", "spheresizebound_12", "spheresizebound_24", 
   "spheresizebound_4", "spheresizebound_6", 
   "stabilize_digitsum_base2_mod2", "stabilize_digitsum_base2_mod3", 
   "stabilize_digitsum_base3_mod2", "subgroups", "supergroups", 
@@ -324,7 +326,7 @@ gap> Collected(trsstatus);
   [ "Mod(U DecreasingOn) exceeded <maxmod>", 23 ], 
   [ "U DecreasingOn stable and exceeded memory bound", 11 ], 
   [ "U DecreasingOn stable for <maxeq> steps", 5753 ], 
-  [ "exceeded memory bound", 497 ], [ "finite", 21948 ], 
+  [ "exceeded memory bound", 477 ], [ "finite", 21948 ], 
   [ "intransitive, but finitely many orbits", 8 ], 
   [ "seemingly only finite orbits (long)", 1227 ], 
   [ "seemingly only finite orbits (medium)", 2501 ], 
@@ -335,9 +337,9 @@ gap> Collected(trsstatus);
   [ "there are infinite orbits which have exponential sphere size growth"
         , 2934 ], 
   [ "there are infinite orbits which have linear sphere size growth", 
-      10881 ],
+      10881 ], 
   [ "there are infinite orbits which have unclear sphere size growth", 
-      86 ], [ "transitive", 562 ], 
+      86 ], [ "transitive", 582 ], 
   [ "transitive up to one finite orbit", 40 ] ]
 ]]></Example>
   </Description>
@@ -555,9 +557,10 @@ false
 gap> LoadDatabaseOfProductsOf2ClassTranspositions();
 "CTProducts"
 gap> Set(RecNames(CTProducts));
-[ "CTPairIntersectionType", "CTPairProductType", "CTPairs", 
-  "CTPairsIntersectionTypes", "CTPairsProductClassification", 
-  "CTPairsProductType", "CTProds12", "CTProds32", "OrdersMatrix" ]
+[ "CTPairIntersectionType", "CTPairIntersectionTypeNumber", 
+  "CTPairProductType", "CTPairs", "CTPairsIntersectionTypes", 
+  "CTPairsProductClassification", "CTPairsProductType", "CTProds12", 
+  "CTProds32", "OrdersMatrix" ]
 gap> Length(CTProducts.CTPairs);
 2346
 gap> Collected(List(CTProducts.CTPairsProductType,l->l[2])); # order stats
