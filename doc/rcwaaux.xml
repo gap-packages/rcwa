@@ -19,7 +19,7 @@ This version of &RCWA; needs at least &GAP;&nbsp;4.9.0 in 64-bit mode,
 <Package>FR</Package>&nbsp;2.2.1&nbsp;<Cite Key="FR"/>,
 &GAPDoc;&nbsp;1.5.1&nbsp;<Cite Key="GAPDoc"/>, and
 <Package>Utils</Package>&nbsp;0.40&nbsp;<Cite Key="Utils"/>.
-With possible exception of the most recent version of &ResClasses;,
+With the possible exception of the most recent version of &ResClasses;,
 all needed packages are already present in an up-to-date standard &GAP;
 installation. The &RCWA; package is completely written in the &GAP; language
 and can be used on all platforms for which &GAP; is available.
@@ -68,7 +68,7 @@ load the package as usual via <C>LoadPackage( "rcwa" );</C>.
     <F>tst</F> subdirectory of the package directory. <P/>
 
     Please note that the test suite is a tool for developing.
-    The tests are deliberately very volatile to allow to spot possible
+    The tests are deliberately very volatile to allow one to spot possible
     problems of any kind also in other packages or in the &GAP; Library.
     For this reason you may see reports of differences
     which simply reflect improved methods in other packages or in the

@@ -139,7 +139,7 @@ The following global variables have been assigned:
         The list of shortest respected partitions.
         If <C>grps[i]</C> is finite, then <C>respectedpartitions[i]</C>
         is a list of pairs (residue, modulus) for the residue classes
-        in the shortest respected partition <C>grps[i]</C>. If <C>grps[i]</C>
+        in the shortest respected partition of <C>grps[i]</C>. If <C>grps[i]</C>
         is infinite, then <C>respectedpartitions[i] = fail</C>.
       </Item>
 

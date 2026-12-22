@@ -29,7 +29,7 @@ are monoids whose elements are residue-class-wise affine mappings.
 <Index Key="Monoid"><C>Monoid</C></Index>
 <Index Key="MonoidByGenerators"><C>MonoidByGenerators</C></Index>
 
-As any other monoids in &GAP;, residue-class-wise affine monoids can be
+Like any other monoids in &GAP;, residue-class-wise affine monoids can be
 constructed by <C>Monoid</C> or <C>MonoidByGenerators</C>.
 
 <Example><![CDATA[

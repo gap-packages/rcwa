@@ -26,7 +26,7 @@ groups and how to compute with them.
 <Index Key="GroupByGenerators"><C>GroupByGenerators</C></Index>
 <Index Key="GroupWithGenerators"><C>GroupWithGenerators</C></Index>
 
-As any other groups in &GAP;, residue-class-wise affine (rcwa-) groups
+Like any other groups in &GAP;, residue-class-wise affine (rcwa-) groups
 can be constructed by <C>Group</C>, <C>GroupByGenerators</C> or
 <C>GroupWithGenerators</C>.
 
@@ -165,7 +165,7 @@ permutation groups:
   <Oper Name="MergerExtension"
         Arg="G, points, point" Label="for finite permutation groups"/>
   <Returns>
-     roughly spoken, an extension of <A>G</A> by an involution
+     roughly speaking, an extension of <A>G</A> by an involution
      which <Q>merges</Q> <A>points</A> into <A>point</A>.
   </Returns>
   <Description>
@@ -629,7 +629,7 @@ A consequence of this is that a membership test <Q><C>g in G</C></Q> may
 run into an infinite loop if the rcwa permutation <C>g</C> is not an
 element of the rcwa group <C>G</C>. For tame rcwa groups however
 membership can always be decided. For wild rcwa groups, membership can
-very often be decided quite quick as well, but -- as said -- not always. 
+very often be decided quite quickly as well, but -- as said -- not always. 
 Anyway, if <C>g</C> is contained in <C>G</C>, the membership test will
 eventually always return <C>true</C>, provided that there are sufficient
 computing resources available (memory etc.). <P/>
@@ -643,7 +643,7 @@ The membership test <Q><C>g in G</C></Q> recognizes an option
 once it has computed balls of size exceeding <C>OrbitLengthBound</C>
 about 1 and <C>g</C> in <C>G</C>, and these balls are still disjoint.
 Note however that due to the algorithmic unsolvability of the membership
-problem, &RCWA; has no means to check the correctness of such bound
+problem, &RCWA; has no means to check the correctness of such a bound
 in a given case. So the correct use of this option has to remain within
 the full responsibility of the user.
 
@@ -956,7 +956,7 @@ Parts of this information for possibly intransitive groups can be
 obtained by the operation
 <C>TryToComputeTransitivityCertificate(<A>G</A>,<A>searchlimit</A>)</C>,
 where <A>searchlimit</A> is the maximum radius about a point within
-which smaller points are searched and taken into consideration.
+which smaller points are searched for and taken into consideration.
 This operation interprets an option <C>abortdensity</C> -- if set,
 the operation returns the data computed so far once the density of
 the set of positive integers in the support of <A>G</A> for which no
@@ -1077,7 +1077,7 @@ This operation returns a record with the following components:
   <Mark><C>D</C></Mark>
   <Item>
     A list of residue class unions whose union is a (not necessarily proper)
-    superset the complement of <C>R</C> in &ZZ;. The intersection of <C>R</C>
+    superset of the complement of <C>R</C> in &ZZ;. The intersection of <C>R</C>
     and the union of the sets in <C>D</C> is always finite.
   </Item>
 
@@ -1216,7 +1216,7 @@ Given an rcwa group <A>G</A> over &ZZ; and an integer <A>n</A>,
 computes the smallest number <M>d</M> such that there is a product <M>g</M>
 of <M>d</M> generators or inverses of generators of <A>G</A> which maps
 <A>n</A> to an integer with absolute value less than |<A>n</A>|, provided
-that the orbit of <A>n</A> contains such integer.
+that the orbit of <A>n</A> contains such an integer.
 
 &RCWA; provides a function to draw pictures of orbits of rcwa groups
 on&nbsp;<M>&ZZ;^2</M>. The pictures are written to files in bitmap-
@@ -1529,7 +1529,7 @@ gap> FixedResidueClasses(Group(ClassTransposition(0,2,1,4),
 </ManSection>
 
 Frequently one needs to compute balls of certain radius around points or
-group elements, be it to estimate the growth of a group, be it to see how
+group elements, be it to estimate the growth of a group, be it to see what
 an orbit looks like, be it to search for a group element with certain
 properties or be it for other purposes:
 

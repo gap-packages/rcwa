@@ -97,7 +97,7 @@ gap> HigmanThompsonRels :=
   IdentityMapping( Integers ), IdentityMapping( Integers ) ]
 ]]></Example>
 
-We conclude that our group is an homomorphic image of Thompson's group V.
+We conclude that our group is a homomorphic image of Thompson's group V.
 But since Thompson's group V is simple and our group is not trivial,
 this means indeed that the two groups are isomorphic. <P/>
 
@@ -468,7 +468,7 @@ gap> Order(a*c*b*a*b*c*a*c);
 60
 ]]></Example>
 
-With some more efforts, one finds that e.g. <M>(abc)^2c^b</M> has order
+With some more effort, one finds that e.g. <M>(abc)^2c^b</M> has order
 616, that <M>(abc)^2b</M> has order 2310, that <M>(ab)^2a^ca^bc</M> has
 order 27720, and that <M>a(c(ab)^2)^2</M> has order 65520.
 Of course <M>G</M> has many elements of infinite order as well.
@@ -710,7 +710,7 @@ gap> Position(last2,0)-2;
 
 So we have 70 elements of modulus 36 or less in <M>G</M> which
 can be reached from the identity by successive multiplication with
-generators without passing elements with mudulus exceeding 36.
+generators without passing elements with modulus exceeding 36.
 Further we see that the longest word in the generators yielding an
 element with modulus at most 36 has length&nbsp;14.
 Now we double our bound on the modulus:
@@ -736,7 +736,7 @@ gap> Collected(List(Flat(B),Modulus));
 
 We observe that there are 15540 elements in <M>G</M> with modulus 72
 which are <Q>reachable</Q> from the identity by successive
-multiplication with generators without passing elements with mudulus
+multiplication with generators without passing elements with modulus
 exceeding 72. Further we see that the longest word in the generators
 yielding an element with modulus at most 72 has length&nbsp;83. <P/>
 
@@ -1089,7 +1089,7 @@ gap> Collected(Factors(last));
 [ [ 2, 10 ], [ 3, 9 ], [ 5, 4 ] ]
 ]]></Example>
 
-Similar as before, we determine for any of the above mappings the
+Similarly to before, we determine for any of the above mappings the
 residue classes whose elements larger than the largest <M>b_{r(m)}</M>
 - coefficient of the respective mapping are mapped to smaller integers:
 
@@ -1154,7 +1154,7 @@ gap> for i in [1..Length(decs)] do
 [  ]
 ]]></Example>
 
-Similar as above, it remains to check that the <Q>small</Q> integers all
+Similarly to above, it remains to check that the <Q>small</Q> integers all
 lie in the orbit containing&nbsp;2. Obviously, it is sufficient to check
 that any integer greater than&nbsp;2 is mapped to a smaller one by some
 suitably chosen element of the stabilizer under consideration:
@@ -1458,7 +1458,7 @@ gap> Union(decs);
 Integers
 ]]></Example>
 
-Similar as in the previous section, it remains to check that the integers
+Similarly to the previous section, it remains to check that the integers
 with <Q>small</Q> absolute value all lie in the orbit containing&nbsp;1 under
 the action of the stabilizer of&nbsp;0:
 
@@ -1554,7 +1554,7 @@ gap> last < 4^4;
 true
 ]]></Example>
 
-This shows that <M>G</M> acts not 4-transitively on&nbsp;&ZZ;.
+This shows that <M>G</M> does not act 4-transitively on&nbsp;&ZZ;.
 The corresponding calculation for 3-tuples looks as follows:
 
 <Example><![CDATA[
@@ -1587,7 +1587,7 @@ for proving, but only for disproving <M>k</M>-transitivity.
 
 <Section Label="sec:SlowlyContractingMapping">
 <Heading>
-  An rcwa mapping which seems to be contracting, but very slow
+  An rcwa mapping which seems to be contracting, but very slowly
 </Heading>
 
 The iterates of an integer under the Collatz mapping <M>T</M> seem to
@@ -2178,7 +2178,7 @@ in order to assign the global variables defined in this section.
 <Heading>Checking for solvability</Heading>
 
 Presently there is no general method available for testing wild rcwa groups
-for solvability. However, sometimes the question for solvability can be
+for solvability. However, sometimes the question of solvability can be
 answered anyway.
 In the example below, the idea is to find a subgroup&nbsp;<A>U</A> which acts
 on a finite set&nbsp;<A>S</A> of integers, and which induces on&nbsp;<A>S</A>
@@ -2455,7 +2455,7 @@ in order to assign the global variables defined in this section.
 <Heading> The behaviour of the moduli of powers </Heading>
 
 We give some examples of how the series of the moduli of powers of a given
-rcwa mapping of the integers can look like.
+rcwa mapping of the integers can look.
 
 <Example><![CDATA[
 gap> a := RcwaMapping([[3,0,2],[3, 1,4],[3,0,2],[3,-1,4]]);;
@@ -2785,7 +2785,7 @@ gap> Trajectory(a^-1,[1000,1000],15);
   [ 0, 4096380 ], [ 0, 8192760 ], [ 0, 16385520 ] ]
 ]]></Example>
 
-It is left as an easy exercise to the reader to find out how the cycles
+It is left as an easy exercise to the reader to find out what the cycles
 of&nbsp;<C>b</C> look like. <P/>
 
 Enter <C>AssignGlobals(LoadRCWAExamples().ZxZ);</C>
@@ -2949,7 +2949,7 @@ Thus <M>k=7</M> serves our purposes.
 To be sure that for any positive integer <M>n</M> our monoid contains
 a mapping <M>f</M> such that <M>n^f&lt;n</M>, we still need to check this
 condition for <Q>small</Q>&nbsp;<M>n</M>. Since in case <M>c>a</M> we have
-<M>(an+b)/c \geq n</M> if only if <M>n \leq b/(c-a)</M>, we only need to
+<M>(an+b)/c \geq n</M> if and only if <M>n \leq b/(c-a)</M>, we only need to
 check those <M>n</M> which are not larger than the largest coefficient
 <M>b_{r(m)}</M> occurring in any of the products under consideration:
 
@@ -2960,7 +2960,7 @@ gap> small := Filtered([1..maxb],n->ForAll(maps,f->n^f>=n));
 [ 1, 7, 9, 11 ]
 ]]></Example>
 
-This means that except of&nbsp;1, only for <M>n \in \{{7,9,11\}}</M> there
+This means that except for&nbsp;1, only for <M>n \in \{{7,9,11\}}</M> there
 is no product of 7 mappings <M>T_5^\pm</M> which maps <M>n</M> to a smaller
 integer. We check that also the forward orbits of these three integers
 contain&nbsp;1 by successively computing preimages of&nbsp;1: 
