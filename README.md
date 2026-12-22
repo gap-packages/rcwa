@@ -37,8 +37,9 @@ browser, or its PDF version (manual.pdf) with a PDF viewer.
 
 ## Requirements
 
-This version of RCWA needs  GAP >=4.11.1 in 64-bit mode, ResClasses >=4.7.1,
-GRAPE >=4.7, Polycyclic >=2.11, FR >=2.2.1,  GAPDoc >=1.5.1 and Utils >=0.40.
+This version of RCWA  needs  the current version of GAP  in 64-bit mode,  the
+current version of  ResClasses and  current versions  of the  packages GRAPE,
+Polycyclic, FR,  GAPDoc and Utils.
 All required  packages  are already present  in a standard  GAP installation.
 RCWA  can  be  used  on  all  platforms  for  which  GAP is available.  It is
 completely written in the GAP language  and does neither  contain nor require

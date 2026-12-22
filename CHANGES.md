@@ -1,5 +1,25 @@
 # Version history of the RCWA package
 
+## 4.11.0 (2026-12-22)
+
+  - Now the operation `FactorizationIntoCSCRCT` uses the proper algorithm
+    extracted from the proof that CT(Z) is the setwise stabilizer of N_0
+    in RCWA(Z) given in:
+
+    Xue, Yang, Yao: Generation and finiteness properties of class
+    transposition groups on the integers; preprint, 2026.
+    https://doi.org/10.13140/RG.2.2.25764.72328
+
+    The above result also makes the values returned by the following
+    functions unconditional:
+
+    - `AllElementsOfCTZWithGivenModulus`
+    - `NrConjugacyClassesOfCTZOfOrder`
+
+    The values stored in the list `NrElementsOfCTZWithGivenModulus` are
+    now unconditional as well, and the first entry of the list returned
+    by `CTCSCRSplit` is now known to always be an element of CT(Z).
+
 ## 4.10.2 (2026-10-12)
 
   - A performance bug in `ShortOrbits` has been fixed.
