@@ -187,7 +187,8 @@
    methods PrimeSwitch(p,r,m) and PrimeSwitch(p,cl) to construct "residue
    class specific" prime switches have been added.
 
- - The functions for loading the databases of rcwa groups and -mappings no longer return the content of the respective database itself, but just
+ - The functions for loading the databases of rcwa groups and -mappings 
+   no longer return the content of the respective database itself, but just
    the name of the variable which the database record is assigned to.
    Hence forgetting the ';;' at the end of the line when loading one of the
    databases no longer results in megabytes of data printed to the screen.
