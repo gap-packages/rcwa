@@ -51,22 +51,38 @@
 ##                     any rcwa mapping object. 
 ##
 ##  - Coefficients:    The coefficient list is stored as a component <coeffs>
-##                     in any rcwa mapping object.  The component <coeffs> is
-##                     a list of  |R/mR| lists of three elements of R,  each,
-##                     giving the coefficients a_r(m), b_r(m) and c_r(m)  for
-##                     r(m) running through all residue classes (mod m).
+##                     in any rcwa mapping object. There are two different
+##                     representations of rcwa mappings:
+##
+##                     - Standard / dense representation:
+##
+##                       The component <coeffs> is a list of  |R/mR| lists of
+##                       three elements of R,  each, giving the coefficients
+##                       a_r(m), b_r(m) and c_r(m)  for r(m) running through
+##                       all residue classes (mod m).
 ##                         The ordering  of these triples  is defined  by the
-##                     ordering  of the residues  r mod m  in the sorted list
-##                     `AllResidues( <R>, <m> )'.
+##                       ordering of the residues  r mod m in the sorted list
+##                       `AllResidues( <R>, <m> )'.
+##
+##                     - Sparse representation:
+##
+##                       The component <coeffs> is a list of lists
+##                       [ r, m, a_r(m), b_r(m), c_r(m) ] of five elements of
+##                       R, each, where there is one such list for every
+##                       residue class r(m) in a partition of R.
+##                         The ordering  of these tuples is  lexicographical,
+##                       first by increasing m and second by increasing r.
 ##
 ##  It is always taken care that the entries of the stored  coefficient trip-
 ##  les of an rcwa mapping are coprime,  that the third entry of any  coeffi-
 ##  cient triple equals its standard conjugate  and that the number of stored
 ##  coefficient triples equals the number of residue classes modulo the modu-
-##  lus of the mapping.  Given this,  an rcwa mapping determines its internal
-##  representation uniquely.  Thus testing rcwa mappings for equality is very
-##  cheap.  The reduction of coefficient lists mentioned above  prevents also
-##  unnecessary coefficient explosion.
+##  lus of the mapping. The corresponding assertions hold for the 5-tuples in
+##  the sparse representation,  where it is additionally  taken care that the
+##  used partition of R is the coarsest possible. Given this, an rcwa mapping
+##  determines its  internal representation uniquely.  Thus testing rcwa map-
+##  pings for equality is very cheap. The reduction of coefficient lists men-
+##  tioned above prevents also unnecessary coefficient explosion.
 ##
 ##  We use the notation for the modulus and the coefficients  of an rcwa map-
 ##  ping introduced above throughout this file.
