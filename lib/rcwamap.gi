@@ -9703,6 +9703,7 @@ InstallMethod( FactorizationIntoCSCRCT,
 
       if Intersection(Support(g),ResidueClass(1,2)) = [] then
         W := ResidueClass(1,2);
+        c := One(g);
       else
         n := 1;
         while n^g = n do
