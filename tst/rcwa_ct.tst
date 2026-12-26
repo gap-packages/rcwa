@@ -305,7 +305,7 @@ gap> IsSubgroup(G,H);
 false
 gap> conj := RepresentativeAction(CT(Integers),ClassTransposition(1,4,2,6),
 >                                              ClassTransposition(2,8,3,10));
-<rcwa permutation of Z with modulus 480>
+<rcwa permutation of Z with modulus 480 and 40 affine parts>
 gap> ClassTransposition(1,4,2,6)^conj = ClassTransposition(2,8,3,10);
 true
 gap> Factorization(conj);

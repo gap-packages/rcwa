@@ -3,12 +3,14 @@
 #W  integral.tst               GAP4 Package `RCWA'                Stefan Kohl
 ##
 ##  This file contains automated tests of RCWA's functionality for
-##  rcwa mappings of and rcwa groups over the ring of integers.
+##  rcwa mappings of and rcwa groups over the ring of integers,
+##  with standard / dense representation specified as the default.
 ##
 #############################################################################
 
 gap> START_TEST( "integral.tst" );
 gap> RCWADoThingsToBeDoneBeforeTest();
+gap> RcwaMappingDefaultRepresentation := "standard";;
 gap> IdentityRcwaMappingOfZ;
 IdentityMapping( Integers )
 gap> ZeroRcwaMappingOfZ;
