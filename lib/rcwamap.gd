@@ -213,7 +213,7 @@ DeclareRepresentation( "IsRcwaMappingStandardRep",
 ##
 ##                     [ r, m, a_r(m), b_r(m), c_r(m) ].
 ##
-##  There is such 5-tuple for every residue class in
+##  There is such a 5-tuple for every residue class in
 ##
 ##  Set( Flat( List( LargestSourcesOfAffineMappings( <f> ),
 ##                   AsUnionOfFewClasses ) ) ),
@@ -1112,7 +1112,7 @@ DeclareOperation( "TransitionMatrix", [ IsRcwaMapping ] );
 ##
 ##  The list `Sources(<f>)' contains an entry for any strongly connected
 ##  component of the transition graph of <f> for modulus m which has only
-##  outgoing edges. The list entry corresponding to a given such strongly
+##  outgoing edges. The list entry corresponding to such a given strongly
 ##  connected component is just the union of its vertices. The description of
 ##  the list `Sinks(<f>)' is obtained by replacing "outgoing" by "ingoing".
 ##
