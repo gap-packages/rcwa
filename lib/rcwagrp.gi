@@ -3977,6 +3977,9 @@ InstallMethod( IsomorphismMatrixGroup,
     local  R, res, q, x, d, P, H, M, ModG, g, h, m, deg, r, b, c, pos, i, j;
 
     if not IsTame(G) then TryNextMethod(); fi;
+    if IsRcwaGroupOverZ(G) then
+      G := StandardRep(G);
+    fi;
     R := Source(One(G)); ModG := Modulus(G);
     if IsRcwaGroupOverGFqx(G) then
       q := Size(CoefficientsRing(R));
@@ -5012,6 +5015,25 @@ InstallMethod( IsTransitive,
 
     fi;
 
+  end );
+
+#############################################################################
+##
+#M  IsTransitive( <G>, <S> ) . as above, for rcwa group over Z in sparse rep.
+##
+##  For an rcwa group over Z in sparse rep. and a residue class union.
+##  This method might fail or run into an infinite loop.
+##
+InstallMethod( IsTransitive,
+               "for an rcwa group and a residue class union (RCWA)",
+               ReturnTrue, [ IsRcwaGroupOverZ, IsListOrCollection ], 10,
+
+  function ( G, S )
+    if ForAny(GeneratorsOfGroup(G),IsRcwaMappingOfZInSparseRep) then
+      return IsTransitive(StandardRep(G),S);
+    else
+      TryNextMethod();
+    fi;
   end );
 
 #############################################################################
