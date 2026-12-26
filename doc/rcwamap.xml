@@ -195,13 +195,15 @@ particularly simple structure
 <Example><![CDATA[
 gap> Display(ClassShift(5,12));
 
-Tame rcwa permutation of Z with modulus 12, of order infinity
+Tame rcwa permutation of Z with modulus 12 and 
+5 affine parts, of order infinity
 
         /
         | n+12 if n in 5(12)
  n |-> <  n    if n in Z \ 5(12)
         |
         \
+
 ]]></Example>
   </Description>
 </ManSection>
@@ -222,13 +224,14 @@ Tame rcwa permutation of Z with modulus 12, of order infinity
 <Example><![CDATA[
 gap> Display(ClassReflection(5,9));
 
-Rcwa permutation of Z with modulus 9, of order 2
+Rcwa permutation of Z with modulus 9 and 5 affine parts, of order 2
 
         /
         | -n+10 if n in 5(9)
  n |-> <  n     if n in Z \ 5(9)
         |
         \
+
 ]]></Example>
   </Description>
 </ManSection>
@@ -308,7 +311,7 @@ Rcwa permutation of Z with modulus 9, of order 2
 <Example><![CDATA[
 gap> Display(ClassTransposition(1,2,8,10):CycleNotation:=false);
 
-Rcwa permutation of Z with modulus 10, of order 2
+Rcwa permutation of Z with modulus 10 and 6 affine parts, of order 2
 
         /
         | 5n+3    if n in 1(2)
@@ -558,7 +561,7 @@ gap> RcwaMapping([List([[0,2],[1,4],[3,8],[7,16]],ResidueClass)]);  # (i)
 gap> Cycle(last,ResidueClass(0,2));
 [ 0(2), 1(4), 3(8), 7(16) ]
 gap> g := RcwaMapping("((0(4),1(6))*cr(0(6)))^2/cs(2(8))");         # (j)
-<rcwa permutation of Z with modulus 72>
+<rcwa permutation of Z with modulus 72 and 10 affine parts>
 gap> g = (ClassTransposition(0,4,1,6) * ClassReflection(0,6))^2/
 >         ClassShift(2,8);
 true
@@ -699,7 +702,7 @@ true
 gap> T^2*a*T*a^-3;
 <rcwa mapping of Z with modulus 768>
 gap> (ClassShift(1,3)*ClassReflection(2,7))^1000000;
-<rcwa permutation of Z with modulus 21>
+<rcwa permutation of Z with modulus 21 and 9 affine parts>
 ]]></Example>
 
 <Index Key="IsInjective" Subkey="for an rcwa mapping">
@@ -970,7 +973,7 @@ affine partial mappings of an rcwa mapping:
   <Description>
 <Example><![CDATA[
 gap> LargestSourcesOfAffineMappings(ClassShift(3,7));
-[ Z \ 3(7), 3(7) ]
+[ 3(7), Z \ 3(7) ]
 gap> LargestSourcesOfAffineMappings(ClassReflection(0,1));
 [ Integers ]
 gap> u := RcwaMapping([[3,0,5],[9,1,5],[3,-1,5],[9,-2,5],[9,4,5]]);;
@@ -978,9 +981,9 @@ gap> List( [ u, u^-1 ], LargestSourcesOfAffineMappings );
 [ [ 0(5), 1(5), 2(5), 3(5), 4(5) ], [ 0(3), 1(3), 2(9), 5(9), 8(9) ] ]
 gap> kappa := ClassTransposition(2,4,3,4) * ClassTransposition(4,6,8,12)
 >           * ClassTransposition(3,4,4,6);
-<rcwa permutation of Z with modulus 12>
+<rcwa permutation of Z with modulus 12 and 8 affine parts>
 gap> LargestSourcesOfAffineMappings(kappa);
-[ 2(4), 1(4) U 0(12), 3(12) U 7(12), 4(12), 8(12), 11(12) ]
+[ 2(4), 1(4) U 0(12), 4(12), 8(12), 11(12), 3(12) U 7(12) ]
 ]]></Example>
   </Description>
 </ManSection>
@@ -1189,10 +1192,10 @@ Label="for an epi. from a free group to an rcwa group"/>.
     the nonnegative integers setwise.
 <Example><![CDATA[
 gap> g := ClassTransposition(0,4,1,6)*ClassShift(2,5)*ClassReflection(2,3);
-<rcwa permutation of Z with modulus 180>
+<rcwa permutation of Z with modulus 180 and 45 affine parts>
 gap> facts := CTCSCRSplit(g);
-[ <rcwa permutation of Z with modulus 60>, ClassShift( 2(30) ), 
-  ClassReflection( 2(3) ) ]
+[ <rcwa permutation of Z with modulus 60 and 25 affine parts>, 
+  ClassShift( 2(30) ), ClassReflection( 2(3) ) ]
 gap> Product(facts) = g;
 true
 gap> List(facts,IsSignPreserving);
@@ -1296,7 +1299,7 @@ into class shifts, class reflections and class transpositions:
 <Example><![CDATA[
 gap> Display(PrimeSwitch(3));
 
-Wild rcwa permutation of Z with modulus 12
+Wild rcwa permutation of Z with modulus 12 and 7 affine parts
 
         /
         | (3n+4)/2 if n in 2(4)
@@ -1310,7 +1313,7 @@ Wild rcwa permutation of Z with modulus 12
 
 gap> Display(PrimeSwitch(3):AsClassMapping);
 
-Wild rcwa permutation of Z with modulus 12
+Wild rcwa permutation of Z with modulus 12 and 7 affine parts
 
   0(12) -> 0(6)  loop
    1(6) -> 2(6)
@@ -1325,7 +1328,7 @@ gap> Factorization(PrimeSwitch(3));
   ( 2(6), 1(12) ), ( 4(6), 7(12) ) ]
 gap> Display(PrimeSwitch(5,3,4));
 
-Wild rcwa permutation of Z with modulus 20
+Wild rcwa permutation of Z with modulus 20 and 7 affine parts
 
         /
         | n+1     if n in 0(2)
@@ -1403,7 +1406,7 @@ gap> Root(ClassTransposition(0,2,1,2),100);
 ( 0(8), 2(8), 4(8), 6(8), 1(8), 3(8), 5(8), 7(8) )
 gap> Display(last:CycleNotation:=false);
 
-Tame rcwa permutation of Z with modulus 8
+Tame rcwa permutation of Z with modulus 8 and 6 affine parts
 
         /
         | n+2 if n in Z \ 6(8) U 7(8)
@@ -1776,7 +1779,7 @@ gap> Sources(g); Sinks(g);
     residue classes instead if <A>f</A> is affine even on these.
 <Example><![CDATA[
 gap> Loops(ClassTransposition(0,2,1,2)*ClassTransposition(0,2,1,4));
-[ 0(4), 1(4) ]
+[ 0(4), 1(2) ]
 ]]></Example>
   </Description>
 </ManSection>
@@ -1934,7 +1937,7 @@ gap> b := ClassTransposition(1,3,2,6);
 ( 1(3), 2(6) )
 gap> c := ClassTransposition(2,3,4,6);
 ( 2(3), 4(6) )
-gap> g := (b*a*c)^2*a;
+gap> g := StandardRep((b*a*c)^2*a);
 <rcwa permutation of Z with modulus 288>
 gap> h := SparseRep(g);
 <rcwa permutation of Z with modulus 288 and 21 affine parts>

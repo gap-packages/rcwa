@@ -153,7 +153,8 @@ gap> Embedding(ZwrZ,1);
 [ ClassShift( Z ) ] ->
 [ <tame rcwa permutation of Z with modulus 4, of order infinity> ]
 gap> Embedding(ZwrZ,2);
-[ ClassShift( Z ) ] -> [ <wild rcwa permutation of Z with modulus 4> ]
+[ ClassShift( Z ) ] -> 
+[ <wild rcwa permutation of Z with modulus 4 and 3 affine parts> ]
 ]]></Example>
   </Description>
 </ManSection>
@@ -675,7 +676,7 @@ gap> IsConjugate(CT(Integers),ClassTransposition(0,2,1,6),
 true
 gap> g := RepresentativeAction(CT(Integers),ClassTransposition(0,2,1,6),
 >                                           ClassTransposition(1,4,0,8));
-<rcwa permutation of Z with modulus 48>
+<rcwa permutation of Z with modulus 48 and 9 affine parts>
 gap> ClassTransposition(0,2,1,6)^g = ClassTransposition(1,4,0,8);
 true
 ]]></Example>
@@ -1376,7 +1377,7 @@ gap> List(CyclesOnFiniteOrbit(G,G.1*G.2*G.3*G.1*G.3*G.2,32),Length);
     additional efforts.
 <Example><![CDATA[
 gap> g := ClassTransposition(0,2,1,2)*ClassTransposition(0,4,1,6);
-<rcwa permutation of Z with modulus 12>
+<rcwa permutation of Z with modulus 12 and 5 affine parts>
 gap> ShortResidueClassCycles(g,Mod(g)^2,20);
 [ [ 2(12), 3(12) ], [ 10(12), 11(12) ], [ 4(24), 5(24), 7(36), 6(36) ], 
   [ 20(24), 21(24), 31(36), 30(36) ], 
@@ -1431,14 +1432,14 @@ gap> ShortResidueClassOrbits(G,48,10);
 <Example><![CDATA[
 gap> g := Product(List([[0,5,3,5],[1,2,0,6],[2,4,3,6]],
 >                      ClassTransposition));
-<rcwa permutation of Z with modulus 180>
+<rcwa permutation of Z with modulus 180 and 45 affine parts>
 gap> ComputeCycleLength(g,20:small:=[0..1000]);
 n = 20: after 10000 steps, the iterate has 1919 binary digits.
 n = 20: after 20000 steps, the iterate has 2908 binary digits.
 n = 20: after 30000 steps, the iterate has 1531 binary digits.
 n = 20: after 40000 steps, the iterate has 708 binary digits.
-rec( aborted := false, g := <rcwa permutation of Z with modulus 180>, 
-  length := 45961, 
+rec( aborted := false, g := <rcwa permutation of Z with modulus 180 and 
+    45 affine parts>, length := 45961, 
   maximum := 180479928411509527091314790144929480041473309862957394384783\
 0525935437431021442346166422201250935268553945158085769924448388724679753\
 5271669245363980744610119632280105994423399614803956244808653465492205657\
@@ -1480,7 +1481,7 @@ gap> CycleRepresentativesAndLengths(g,[0..50]);
   [ 38, 2 ], [ 40, 6 ], [ 44, 4 ], [ 46, 2 ], [ 50, 2 ] ]
 gap> g := Product(List([[0,5,3,5],[1,2,0,6],[2,4,3,6]],
 >                      ClassTransposition));
-<rcwa permutation of Z with modulus 180>
+<rcwa permutation of Z with modulus 180 and 45 affine parts>
 gap> CycleRepresentativesAndLengths(g,[0..100]:abortat:=100000);
 n = 20: after 10000 steps, the iterate has 1919 binary digits.
 n = 20: after 20000 steps, the iterate has 2908 binary digits.
