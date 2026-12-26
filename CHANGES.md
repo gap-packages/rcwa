@@ -1,5 +1,21 @@
 # Version history of the RCWA package
 
+## 4.12.0 (2026-12-26)
+
+  - The constructor for class transpositions has been made considerably
+    faster.
+
+  - A variable `RcwaMappingDefaultRepresentation` has been added.
+    The preset value is "sparse", which means that sparse representation
+    is now used by default in more situations.
+
+  - The test suite has been expanded; all tests in tst/integral.tst
+    are now run for both of the possible values of the variable
+    `RcwaMappingDefaultRepresentation`.
+ 
+  - A bug in `FactorizationIntoCSCRCT` which caused an error message when
+    the argument moved only even integers has been fixed.
+
 ## 4.11.0 (2026-12-22)
 
   - Now the operation `FactorizationIntoCSCRCT` uses the proper algorithm

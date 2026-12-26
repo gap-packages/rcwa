@@ -8,8 +8,8 @@ SetPackageInfo( rec(
 
 PackageName      := "RCWA",
 Subtitle         := "Residue-Class-Wise Affine Groups",
-Version          := "4.11.0",
-Date             := "22/12/2026", # dd/mm/yyyy format
+Version          := "4.12.0",
+Date             := "26/12/2026", # dd/mm/yyyy format
 License          := "GPL-2.0-or-later",
 Persons          := [
                       rec( LastName      := "Kohl",
@@ -23,7 +23,6 @@ Persons          := [
 Status           := "accepted",
 CommunicatedBy   := "Bettina Eick (Braunschweig)",
 AcceptDate       := "04/2005",
-
 
 PackageWWWHome  := "https://gap-packages.github.io/rcwa/",
 README_URL      := Concatenation( ~.PackageWWWHome, "README.md"        ),
@@ -66,7 +65,7 @@ AvailabilityTest := function ( )
                     end,
 BannerString     := Concatenation( "\nLoading RCWA ", ~.Version,
                                    " ([R]esidue-[C]lass-[W]ise [A]ffine groups)",
-                                   "\n  by Stefan Kohl, sk239@st-andrews.ac.uk.",
+                                   "\n  by Stefan Kohl, https://stefan-kohl.github.io/.",
                                    "\nSee ?RCWA:About for information about the package.\n\n" ),
 TestFile         := "tst/testall.g",
 Keywords         := [ "infinite permutation groups", "permutation groups over rings",
