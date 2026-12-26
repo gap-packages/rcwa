@@ -1964,6 +1964,17 @@ gap> MemoryUsage(StandardRep(h^3));  # on a 64-bit machine
   </Description>
 </ManSection>
 
+<Index Key="RcwaMappingDefaultRepresentation">
+  <C>RcwaMappingDefaultRepresentation</C>
+</Index>
+
+The value of the variable <C>RcwaMappingDefaultRepresentation</C> indicates
+a preferred representation for rcwa mappings; recognized values are
+<C>"standard"</C> / <C>"dense"</C> and <C>"sparse"</C>.
+This is for performance purposes only, and it is not guaranteed that
+the chosen default representation is actually used in a particular situation.
+In order to enforce a specific representation, convert explicitly.
+
 </Section>
 
 <!-- #################################################################### -->
