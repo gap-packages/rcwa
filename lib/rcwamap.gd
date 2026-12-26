@@ -231,6 +231,21 @@ DeclareRepresentation( "IsRcwaMappingSparseRep",
 
 #############################################################################
 ##
+#V  RcwaMappingDefaultRepresentation
+##
+##  This sets the default representation used for rcwa mappings in the cases
+##  where the representation is not specified explicitly e.g. by giving a
+##  coefficient list, by explicit conversion, etc..
+##  This is for performance purposes, only, and the choice of representation
+##  is not binding. When a specific representation is needed, use explicit
+##  conversion.
+##  The recognized values are "standard" / "dense" and "sparse"; everything
+##  else than "sparse" may be read as the former.
+##
+RcwaMappingDefaultRepresentation := "sparse";
+
+#############################################################################
+##
 ##                                            Construction of an rcwa mapping
 ##
 #M  RcwaMapping  ( <R>, <m>, <coeffs> ) . . by ring, modulus and coefficients

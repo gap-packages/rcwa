@@ -6,6 +6,9 @@
 ##
 #############################################################################
 
+RCWAMAPPING_DEFAULT_REPRESENTATION_BACKUP :=
+RcwaMappingDefaultRepresentation;
+
 #############################################################################
 ##
 #S  Testing the examples. ///////////////////////////////////////////////////
@@ -77,6 +80,8 @@ BindGlobal( "RCWADoThingsToBeDoneBeforeTest",
     SetAssertionLevel(0);
     RESCLASSES_VIEWINGFORMAT_BACKUP := RESCLASSES_VIEWINGFORMAT;;
     ResidueClassUnionViewingFormat("short");
+    RCWAMAPPING_DEFAULT_REPRESENTATION_BACKUP :=
+    RcwaMappingDefaultRepresentation;
   end );
 
 BindGlobal( "RCWADoThingsToBeDoneAfterTest",
@@ -85,6 +90,8 @@ BindGlobal( "RCWADoThingsToBeDoneAfterTest",
     ResidueClassUnionViewingFormat(RESCLASSES_VIEWINGFORMAT_BACKUP);
     SetAssertionLevel(RESCLASSES_ASSERTIONLEVEL_BACKUP);
     SetInfoLevel(InfoWarning,RESCLASSES_WARNINGLEVEL_BACKUP);
+    RcwaMappingDefaultRepresentation :=
+    RCWAMAPPING_DEFAULT_REPRESENTATION_BACKUP;
   end );
 
 #############################################################################

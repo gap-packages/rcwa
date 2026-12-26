@@ -1111,15 +1111,22 @@ InstallMethod( RcwaMapping,
                "rcwa mapping of Z^2 by two rcwa mappings of Z (RCWA)",
                ReturnTrue,
                [ IsRowModule, IsRcwaMappingOfZ, IsRcwaMappingOfZ ], 0,
-               function ( R, f, g )
-                 if IsZxZ(R) then return RcwaMappingNC(f,g);
-                             else TryNextMethod(); fi;
-               end );
+
+  function ( R, f, g )
+    if IsZxZ(R) then
+      return RcwaMappingNC(StandardRep(f),StandardRep(g));
+    else
+      TryNextMethod();
+    fi;
+  end );
 
 InstallMethod( RcwaMapping,
                "rcwa mapping of Z^2 by two rcwa mappings of Z (RCWA)",
                IsIdenticalObj, [ IsRcwaMappingOfZ, IsRcwaMappingOfZ ], 0,
-               function ( f, g ) return RcwaMappingNC(f,g); end );
+
+  function ( f, g )
+    return RcwaMappingNC(StandardRep(f),StandardRep(g));
+  end );
 
 #############################################################################
 ##
@@ -1530,8 +1537,9 @@ InstallMethod( PiecewiseMapping,
 InstallGlobalFunction( LocalizedRcwaMapping,
 
   function ( f, p )
-    if   not IsRcwaMappingOfZ(f) or not IsInt(p) or not IsPrimeInt(p)
-    then Error("usage: see ?LocalizedRcwaMapping( f, p )\n"); fi;
+    if not IsRcwaMappingOfZ(f) or not IsInt(p) or not IsPrimeInt(p) then
+      Error("usage: see ?LocalizedRcwaMapping( f, p )\n");
+    fi;
     return SemilocalizedRcwaMapping( f, [ p ] );
   end );
 
@@ -1544,8 +1552,11 @@ InstallGlobalFunction( SemilocalizedRcwaMapping,
   function ( f, pi )
     if    IsRcwaMappingOfZ(f) and IsList(pi) and ForAll(pi,IsPosInt)
       and ForAll(pi,IsPrimeInt) and IsSubset(pi,Factors(Modulus(f)))
-    then return RcwaMapping(Z_pi(pi),ShallowCopy(Coefficients(f)));
-    else Error("usage: see ?SemilocalizedRcwaMapping( f, pi )\n"); fi;
+    then
+      return RcwaMapping(Z_pi(pi),ShallowCopy(Coefficients(StandardRep(f))));
+    else
+      Error("usage: see ?SemilocalizedRcwaMapping( f, pi )\n");
+    fi;
   end );
 
 #############################################################################
@@ -1618,14 +1629,37 @@ InstallOtherMethod( Projection,
 #M  Mirrored( <f> ) . . . . . . . . . for rcwa mappings of Z in standard rep.
 #M  Mirrored( <f> ) . . . . . . . . . for rcwa mappings of Z in sparse rep.
 ##
-InstallOtherMethod( Mirrored,
-                    "for rcwa mappings of Z in standard rep. (RCWA)",
-                    true, [ IsRcwaMappingOfZInStandardRep ], 0,
-                    f -> f^RcwaMapping( [ [ -1, -1, 1 ] ] ) );
-InstallOtherMethod( Mirrored,
-                    "for rcwa mappings of Z in sparse rep. (RCWA)",
-                    true, [ IsRcwaMappingOfZInSparseRep ], 0,
-                    f -> f^RcwaMapping( [ [ 0, 1, -1, -1, 1 ] ] ) );
+InstallMethod( Mirrored,
+               "for rcwa mappings of Z in standard rep. (RCWA)",
+               true, [ IsRcwaMappingOfZInStandardRep ], 0,
+               f -> f^RcwaMapping( [ [ -1, -1, 1 ] ] ) );
+InstallMethod( Mirrored,
+               "for rcwa mappings of Z in sparse rep. (RCWA)",
+               true, [ IsRcwaMappingOfZInSparseRep ], 0,
+               f -> f^RcwaMapping( [ [ 0, 1, -1, -1, 1 ] ] ) );
+
+#############################################################################
+##
+#M  Mirrored( <f> ) . . . . .  for class transpositions of Z in standard rep.
+#M  Mirrored( <f> ) . . . . . .  for class transpositions of Z in sparse rep.
+##
+InstallMethod( Mirrored,
+               "for class transpositions of Z in standard rep. (RCWA)",
+               true, [ IsRcwaMappingOfZInStandardRep and
+                       IsClassTransposition ], 0,
+  function ( g )
+    return ClassTransposition(List(TransposedClasses(g),
+                                   cl->cl^RcwaMapping([[-1,-1,1]])));
+  end );
+
+InstallMethod( Mirrored,
+               "for class transpositions of Z in sparse rep. (RCWA)",
+               true, [ IsRcwaMappingOfZInSparseRep and
+                       IsClassTransposition ], 0,
+  function ( g )
+    return ClassTransposition(List(TransposedClasses(g),
+                                   cl->cl^RcwaMapping([[0,1,-1,-1,1]])));
+  end );
 
 #############################################################################
 ##
@@ -1647,7 +1681,7 @@ InstallGlobalFunction( ClassShift,
 
   function ( arg )
 
-    local  result, R, coeff, idcoeff, res, pos, r, m, latex;
+    local  result, R, fixed, P, coeffs, idcoeff, cl, res, pos, r, m, latex;
 
     if Length(arg) = 1 and IsList(arg[1]) then arg := arg[1]; fi;
 
@@ -1677,14 +1711,39 @@ InstallGlobalFunction( ClassShift,
     elif not IsBound(R) then R := DefaultRing(arg[2]); fi;
     arg := arg * One(R); # Now we know R, and we have arg = [r,m].
 
-    m          := StandardAssociate(R,arg[2]);
-    r          := arg[1] mod m;
-    res        := AllResidues(R,m);
-    idcoeff    := [1,0,1]*One(R);
-    coeff      := List(res,r->idcoeff);
-    pos        := PositionSorted(res,r);
-    coeff[pos] := [1,m,1]*One(R);
-    result     := RcwaMapping(R,m,coeff);
+    m := StandardAssociate(R,arg[2]);
+    r := arg[1] mod m;
+
+    if IsIntegers(R) and RcwaMappingDefaultRepresentation = "sparse" then
+      fixed  := Difference(Integers,SparseRep(ResidueClass(r,m)));
+      P      := AsUnionOfFewClasses(fixed);
+      coeffs := [];
+      for cl in P do
+        if IsBound(cl!.r) then # cl in standard rep. 
+          Add(coeffs,[cl!.r[1],cl!.m,1,0,1]);
+        else                   # cl in sparse rep. 
+          Add(coeffs,[cl!.cls[1][1],cl!.cls[1][2],1,0,1]);
+        fi;
+      od;
+      Add(coeffs,[r,m,1,m,1]);
+      coeffs := Set(coeffs); # SortParallel(...) by (m,r) bad?
+      MakeImmutable(coeffs);
+      result := Objectify( NewType( RcwaMappingsOfZFamily,
+                                    IsRcwaMappingOfZ
+                                and IsRcwaMappingSparseRep ),
+                             rec( modulus := m,
+                                  coeffs  := coeffs ) );
+      SetSource(result,Integers);
+      SetRange (result,Integers);
+    else
+      res         := AllResidues(R,m);
+      idcoeff     := [1,0,1]*One(R);
+      coeffs      := List(res,r->idcoeff);
+      pos         := PositionSorted(res,r);
+      coeffs[pos] := [1,m,1]*One(R);
+      result      := RcwaMapping(R,m,coeffs);
+    fi;
+
     SetIsClassShift(result,true); SetIsBijective(result,true);
     if   Characteristic(R) = 0
     then SetOrder(result,infinity);
@@ -1900,7 +1959,7 @@ InstallGlobalFunction( ClassReflection,
 
   function ( arg )
 
-    local  result, R, coeff, idcoeff, res, pos, r, m, latex;
+    local  result, R, fixed, P, coeffs, idcoeff, cl, res, pos, r, m, latex;
 
     if Length(arg) = 1 and IsList(arg[1]) then arg := arg[1]; fi;
 
@@ -1934,14 +1993,39 @@ InstallGlobalFunction( ClassReflection,
     if Characteristic(R) = 2 then return One(RCWA(R)); fi; # Now we know R...
     arg := arg * One(R); # ...and we have arg = [r,m].
 
-    m          := StandardAssociate(R,arg[2]);
-    r          := arg[1] mod m;
-    res        := AllResidues(R,m);
-    idcoeff    := [1,0,1]*One(R);
-    coeff      := List(res,r->idcoeff);
-    pos        := PositionSorted(res,r);
-    coeff[pos] := [-1,2*r,1]*One(R);
-    result     := RcwaMapping(R,m,coeff);
+    m := StandardAssociate(R,arg[2]);
+    r := arg[1] mod m;
+
+    if IsIntegers(R) and RcwaMappingDefaultRepresentation = "sparse" then
+      fixed  := Difference(Integers,SparseRep(ResidueClass(r,m)));
+      P      := AsUnionOfFewClasses(fixed);
+      coeffs := [];
+      for cl in P do
+        if IsBound(cl!.r) then # cl in standard rep. 
+          Add(coeffs,[cl!.r[1],cl!.m,1,0,1]);
+        else                   # cl in sparse rep. 
+          Add(coeffs,[cl!.cls[1][1],cl!.cls[1][2],1,0,1]);
+        fi;
+      od;
+      Add(coeffs,[r,m,-1,2*r,1]);
+      coeffs := Set(coeffs); # SortParallel(...) by (m,r) bad?
+      MakeImmutable(coeffs);
+      result := Objectify( NewType( RcwaMappingsOfZFamily,
+                                    IsRcwaMappingOfZ
+                                and IsRcwaMappingSparseRep ),
+                             rec( modulus := m,
+                                  coeffs  := coeffs ) );
+      SetSource(result,Integers);
+      SetRange (result,Integers);
+    else
+      res         := AllResidues(R,m);
+      idcoeff     := [1,0,1]*One(R);
+      coeffs      := List(res,r->idcoeff);
+      pos         := PositionSorted(res,r);
+      coeffs[pos] := [-1,2*r,1]*One(R);
+      result      := RcwaMapping(R,m,coeffs);
+    fi;
+
     SetIsClassReflection(result,true);
     SetRotationFactor(result,-1);
     SetIsBijective(result,true);
@@ -2178,6 +2262,9 @@ InstallMethod( IsClassRotation,
 
     local  S, u, c;
 
+    if IsRcwaMappingOfZ(sigma) then
+      return IsClassReflection(sigma);
+    fi;
     S := Union(Support(sigma),ExcludedElements(Support(sigma)));
     if not IsResidueClass(S) then return false; fi;
     c := First(Coefficients(sigma),c->not IsOne(c[1]));
@@ -2248,7 +2335,8 @@ InstallGlobalFunction( ClassTransposition,
 
   function ( arg )
 
-    local  result, is_usual_ct, type, R, r1, m1, r2, m2, cl1, cl2, h, latex;
+    local  result, is_usual_ct, type, R, r1, m1, r2, m2, cl1, cl2, d,
+           coeffs, fixed, P, cl, h, latex;
 
     if Length(arg) = 1 and IsList(arg[1]) then arg := arg[1]; fi;
 
@@ -2298,11 +2386,38 @@ InstallGlobalFunction( ClassTransposition,
       cl2 := ResidueClassWithFixedRepresentative(R,m2,r2);
     fi;
 
-    result := RcwaMapping([[cl1,cl2]]);
-    if IsRcwaMappingOfZ(result)
-      and IsBoundGlobal("CTSparse") and ValueGlobal("CTSparse") = true
+    if IsIntegers(R) and is_usual_ct
+      and RcwaMappingDefaultRepresentation = "sparse"
     then
-      result := SparseRepresentation(result);
+      cl1 := SparseRep(cl1);
+      cl2 := SparseRep(cl2);
+      fixed := Difference(Difference(Integers,cl1),cl2);
+      P := AsUnionOfFewClasses(fixed);
+      coeffs := [];
+      for cl in P do
+        if IsBound(cl!.r) then # cl in standard rep. 
+          Add(coeffs,[cl!.r[1],cl!.m,1,0,1]);
+        else                   # cl in sparse rep. 
+          Add(coeffs,[cl!.cls[1][1],cl!.cls[1][2],1,0,1]);
+        fi;
+      od;
+      d := Gcd(m1,m2);
+      Add(coeffs,[r1,m1,m2/d,(m1*r2-m2*r1)/d,m1/d]);
+      Add(coeffs,[r2,m2,m1/d,(m2*r1-m1*r2)/d,m2/d]);
+      # SortParallel(List(coeffs,l->[l[2],l[1]]),coeffs); -> bad?
+      coeffs := Set(coeffs);
+      MakeImmutable(coeffs);
+      result := Objectify( NewType( RcwaMappingsOfZFamily,
+                                    IsRcwaMappingOfZ
+                                and IsRcwaMappingSparseRep ),
+                             rec( modulus := Lcm(m1,m2),
+                                  coeffs  := coeffs ) );
+      SetSource(result,Integers);
+      SetRange(result,Integers);
+      SetIsBijective(result,true);
+      SetOrder(result,2);
+    else
+      result := RcwaMappingNC([[cl1,cl2]]);
     fi;
 
     if is_usual_ct then SetIsClassTransposition(result,true); fi;
@@ -3940,7 +4055,7 @@ InstallMethod( Display,
 ##
 InstallMethod( LaTeXStringRcwaMapping,
                "for rcwa mappings of Z in standard rep. (RCWA)",
-               true, [ IsRcwaMappingOfZInStandardRep ], 0,
+               true, [ IsRcwaMappingOfZ ], 0,
 
   function ( f )
 
@@ -4004,6 +4119,8 @@ InstallMethod( LaTeXStringRcwaMapping,
     varname := First(List(["varname","VarName"],ValueOption),
                      name->name<>fail);
     if varname = fail then varname := "n"; fi;
+
+    f := StandardRep(f);
 
     c := Coefficients(f); m := Length(c);
     if m = 1 then
@@ -4475,9 +4592,19 @@ SetImagesSource( ZeroRcwaMappingOfZxZ, [ [ 0, 0 ] ] );
 InstallMethod( Zero, "for rcwa mappings of Z in standard rep. (RCWA)", true,
                [ IsRcwaMappingOfZInStandardRep ], 0,
                f -> ZeroRcwaMappingOfZ );
+
 InstallMethod( Zero, "for rcwa mappings of Z in sparse rep. (RCWA)", true,
                [ IsRcwaMappingOfZInSparseRep ], 0,
-               f -> SparseRep( ZeroRcwaMappingOfZ ) );
+
+  function ( f )
+
+    local  zero;
+
+    zero := SparseRep( ZeroRcwaMappingOfZ );
+    IsZero(zero);
+    return zero;
+  end );
+
 InstallMethod( Zero, "for rcwa mappings of Z^2 (RCWA)", true,
                [ IsRcwaMappingOfZxZInStandardRep ], 0,
                f -> ZeroRcwaMappingOfZxZ );
@@ -4566,9 +4693,19 @@ SetIsOne( IdentityRcwaMappingOfZxZ, true );
 InstallMethod( One, "for rcwa mappings of Z in standard rep. (RCWA)", true,
                [ IsRcwaMappingOfZInStandardRep ], 0,
                f -> IdentityRcwaMappingOfZ );
+
 InstallMethod( One, "for rcwa mappings of Z in sparse rep. (RCWA)", true,
                [ IsRcwaMappingOfZInSparseRep ], 0,
-               f -> SparseRep( IdentityRcwaMappingOfZ ) );
+
+  function ( f )
+
+    local  one;
+
+    one := SparseRep(IdentityRcwaMappingOfZ);
+    IsOne(one);
+    return one;
+  end );
+
 InstallMethod( One, "for rcwa mappings of Z^2 (RCWA)", true,
                [ IsRcwaMappingOfZxZInStandardRep ], 0,
                f -> IdentityRcwaMappingOfZxZ );
